@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-Hant">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>LEVEL 04｜讓遊戲替你說話</title>
+        <style>
+        :root{
+            --bg:#101922;
+            --panel:#192733;
+            --ink:#f3f5ed;
+            --muted:#b6c6cc;
+            --lime:#dcf77d;
+            --cyan:#80dfd2;
+            --line:#354752
+        }
+        *{
+            box-sizing:border-box
+        }
+        html{
+            scroll-behavior:smooth
+        }
+        body{
+            margin:0;
+            background:var(--bg);
+            color:var(--ink);
+            font:16px/1.75 system-ui,-apple-system,"Microsoft JhengHei",sans-serif
+        }
+        a{
+            color:var(--cyan)
+        }
+        button,.btn{
+            font:inherit;
+            cursor:pointer;
+            border:0;
+            border-radius:8px;
+            padding:10px 17px;
+            background:var(--lime);
+            color:#17221c;
+            font-weight:750;
+            text-decoration:none;
+            display:inline-block
+        }
+        button:focus-visible,a:focus-visible,input:focus-visible{
+            outline:3px solid var(--cyan);
+            outline-offset:4px
+        }
+        nav{
+            border-bottom:1px solid var(--line);
+            padding:14px 5%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:12px;
+            flex-wrap:wrap
+        }
+        nav a{
+            text-decoration:none;
+            font-size:14px;
+            margin-left:14px
+        }
+        main{
+            max-width:1060px;
+            margin:auto;
+            padding:0 24px
+        }
+        section{
+            padding:54px 0;
+            border-bottom:1px solid var(--line)
+        }
+        .eyebrow{
+            font:700 13px/1.5 monospace;
+            letter-spacing:2px;
+            color:var(--lime)
+        }
+        h1{
+            font-size:clamp(36px,6vw,72px);
+            line-height:1.12;
+            letter-spacing:-2px;
+            margin:18px 0
+        }
+        h2{
+            font-size:clamp(25px,4vw,38px);
+            line-height:1.3;
+            margin:8px 0 18px
+        }
+        h3{
+            margin:0 0 8px;
+            font-size:19px
+        }
+        p{
+            margin:8px 0 16px
+        }
+        .muted,small{
+            color:var(--muted)
+        }
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:14px
+        }
+        .card{
+            background:var(--panel);
+            border:1px solid var(--line);
+            border-radius:14px;
+            padding:20px
+        }
+        footer{
+            text-align:center;
+            padding:36px 20px;
+            color:var(--muted)
+        }
+        @media(max-width:720px){
+            .grid{
+                grid-template-columns:1fr
+            }
+            section{
+                padding:36px 0
+            }
+            nav a{
+                margin-left:0;
+                margin-right:12px
+            }
+        }
+        @media(prefers-reduced-motion:reduce){
+            html{
+                scroll-behavior:auto
+            }
+        }
+        #level-02 > .grid,
+        #level-02 > .topic-picker {
+            margin:16px 0
+        }
+        .topic-picker summary {
+            cursor:pointer;
+            color:var(--lime);
+            font-weight:750;
+            padding:6px 0
+        }
+        .topic-picker summary:focus-visible {
+            outline:3px solid var(--cyan);
+            outline-offset:4px
+        }
+        .topic-category {
+            border-top:1px solid var(--line);
+            padding:8px 0
+        }
+        .topic-category summary {
+            color:var(--cyan)
+        }
+        .topic-category ul {
+            margin:4px 0 10px;
+            padding-left:24px
+        }
+
+
+        section + section { margin-top:0 }
+        main > section { padding:32px 0 }
+        .card + .card, .stack > * + * { margin-top:14px }
+        .table-wrap { overflow-x:auto; margin:10px 0 }
+        table { border-collapse:collapse; width:100%; text-align:left }
+        th, td { padding:9px 10px; vertical-align:top; border-bottom:1px solid var(--line) }
+        th { color:var(--cyan) }
+        .topic-table th:first-child { width:19% }
+        .topic-table th:last-child { width:25% }
+        .topic-table strong { display:block; margin-bottom:3px }
+        .topic-category { margin:0 }
+        summary { cursor:pointer }
+        summary:focus-visible, textarea:focus-visible, input:focus-visible { outline:3px solid var(--cyan); outline-offset:3px }
+        .compact li { margin-bottom:7px }
+        .comparison { grid-template-columns:repeat(2,minmax(0,1fr)) }
+        .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 18px }
+        .form-grid label { display:block; margin:0 }
+        input[type=text], textarea { display:block; width:100%; background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:8px; font:inherit; padding:8px 11px; margin:4px 0 10px }
+        textarea { min-height:6em; resize:vertical }
+        .text-template { min-height:16em }
+        .actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px }
+        .copy-status { color:var(--cyan) }
+        @media(max-width:720px) {
+            .comparison, .form-grid { grid-template-columns:1fr }
+            .topic-table { min-width:500px }
+            th,td { padding:8px }
+        }
+
+</style>
+</head>
+<body>
+<nav aria-label="課程"><strong>TFG / CREATIVE COMPUTING</strong><div><a href="./index.html">01 Vibe Coding</a><a href="./level02.html">02 議題與企劃</a><a href="./level03.html">03 製作與測試</a><a href="./level04.html" aria-current="page">04 作品發表</a></div></nav>
+<main>
+<section id="level-04">
+<div class="eyebrow">LEVEL 04 / LET GAMES SPEAK</div>
+<h1>讓遊戲替你說話</h1>
+<p>讓其他人親手操作你們的作品，再聽她們怎麼理解這個議題。展覽結束後，你們會帶走能交給下一位玩家的作品入口，以及可以用來修正遊戲的回饋。</p>
+<p class="actions"><a class="btn" href="#exhibit">看展覽輪次</a><a class="btn outline" href="#feedback">玩家回饋卡</a><a class="btn outline" href="#rubric">繳交與評分</a></p>
+</section><section id="presentation">
+<h2>4-1｜作品發表</h2>
+<p>用遊戲搭配簡短的口頭介紹即可，簡報可自由選用。</p><div class="table-wrap" tabindex="0" role="region" aria-label="發表內容、說明"><table class=""><thead><tr><th scope="col">發表內容</th><th scope="col">說明</th></tr></thead><tbody>
+<tr><th scope="row">Why｜選題</th><td>為什麼想讓更多人知道這件事？</td></tr>
+<tr><th scope="row">What｜想傳達的事</th><td>希望誰來玩，她們會知道或理解什麼？</td></tr>
+<tr><th scope="row">How｜遊戲規則</th><td>哪一個玩家選擇與回饋最能呈現議題？</td></tr>
+<tr><th scope="row">Demo｜實際展示</th><td>示範遊戲的一個關鍵選擇和結果。</td></tr>
+<tr><th scope="row">Reflection｜製作反思</th><td>遇到什麼問題？AI 幫了哪些忙？你們做了哪些設計決定？</td></tr>
+</tbody></table></div>
+</section>
+<section id="exhibit">
+<h2>4-2｜Game for Change 遊戲展</h2>
+<p>各組輪流留在自己的電腦展出或到別組試玩。每組至少試玩三件其他組作品。展後由幾組玩法或議題各有特色的作品做閃電發表。</p><div class="table-wrap" tabindex="0" role="region" aria-label="輪次、展出、試玩與回饋"><table class=""><thead><tr><th scope="col">輪次</th><th scope="col">展出</th><th scope="col">試玩與回饋</th></tr></thead><tbody>
+<tr><th scope="row">第一輪</th><td>奇數組</td><td>偶數組</td></tr>
+<tr><th scope="row">第二輪</th><td>偶數組</td><td>奇數組</td></tr>
+</tbody></table></div><p>準備一個清楚的作品入口和一句邀玩文案。遊戲與議題說明頁互相連結，讓觀眾玩完能繼續理解議題，或把作品帶給下一位玩家。</p><details class="card"><summary>TO DO</summary><div class="table-wrap" tabindex="0" role="region" aria-label="時間、活動"><table class=""><thead><tr><th scope="col">no</th><th scope="col">活動</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>最後修正，確認 HTML 和說明頁可開啟</td></tr>
+<tr><th scope="row">2</th><td>第一輪展覽與回饋</td></tr>
+<tr><th scope="row">3</th><td>第二輪展覽與回饋</td></tr>
+<tr><th scope="row">4</th><td>閃電發表與交流</td></tr>
+<tr><th scope="row">5</th><td>票選、回收回饋與課程收尾</td></tr>
+</tbody></table></div></details>
+</section>
+<section id="feedback">
+<h2>4-3｜玩家回饋卡</h2>
+<p>把回饋交給作品小組。先讓玩家用自己的話回答第一題，再和設計者原本的目標比較。回饋可以指出哪條規則最能幫助理解，也可以指出看不懂的地方。</p><div class="card"><label for="feedback-text">Game for Change 玩家回饋卡</label>
+<textarea id="feedback-text" class="text-template" readonly>Game for Change｜玩家回饋卡
+試玩的遊戲名稱：
+回饋者：
+
+Q1. 玩完後，你覺得這個遊戲想讓人認識什麼？
+Q2. 有沒有哪件事是你原本不知道的，或是讓你從不同角度思考議題？
+Q3. 哪一條遊戲規則或哪個結果讓你最有感受？為什麼？
+Q4. 你最喜歡作品的哪個部分？
+Q5. 如果還能繼續開發，你希望增加或改善什麼？
+</textarea>
+<div class="actions"><button type="button" data-copy="feedback-text">複製玩家回饋卡</button><span class="copy-status" role="status"></span></div></div>
+</section>
+<section id="awards">
+<h2>4-4｜作品展覽獎項</h2>
+<p>這部分還沒想好，先不要太期待。</p><div class="grid"><article class="card"><h3>最具啟發性獎</h3><p>讓我開始在意一件事</p></article><article class="card"><h3>最佳遊戲設計獎</h3><p>遊戲規則有創意</p></article><article class="card"><h3>最佳議題融合獎</h3><p>我從操作與結果理解了議題</p></article><article class="card"><h3>最佳視覺呈現獎</h3><p>畫面與操作體驗令人印象深刻</p></article><article class="card"><h3>最佳文化推廣獎</h3><p>讓我認識一種文化或地方故事</p></article><article class="card"><h3>最有感作品獎</h3><p>讓我產生共鳴或重新思考</p></article></div>
+</section>
+<section id="rubric">
+<h2>繳交內容與評分規準</h2>
+<h3>繳交內容</h3><div class="table-wrap" tabindex="0" role="region" aria-label="項目、繳交內容"><table class=""><thead><tr><th scope="col">項目</th><th scope="col">繳交內容</th></tr></thead><tbody>
+<tr><th scope="row">個人任務</th><td>第一節的個人小遊戲</td></tr>
+<tr><th scope="row">小組企劃</th><td>議題、創作理念、規則、草圖和資料來源</td></tr>
+<tr><th scope="row">遊戲作品</th><td>可操作的遊戲連結、HTML 原始檔與獨立議題說明頁</td></tr>
+<tr><th scope="row">開發紀錄</th><td>至少兩次測試與修改，附複測結果</td></tr>
+<tr><th scope="row">程式理解</th><td>解釋作品裡至少兩個學過的程式概念</td></tr>
+<tr><th scope="row">個人反思</th><td>簡短說明自己的貢獻與學習</td></tr>
+</tbody></table></div><h3>評分規準（滿分 100 分）</h3><div class="table-wrap" tabindex="0" role="region" aria-label="項目、配分、評分重點"><table class=""><thead><tr><th scope="col">項目</th><th scope="col">配分</th><th scope="col">評分重點</th></tr></thead><tbody>
+<tr><th scope="row">議題理解與創作理念</th><td>25</td><td>選題理由明確、資料可查證、希望玩家理解的內容清楚。</td></tr>
+<tr><th scope="row">議題與遊戲機制的結合</th><td>25</td><td>玩家能從操作、選擇或回饋理解議題。</td></tr>
+<tr><th scope="row">遊戲功能與完整性</th><td>20</td><td>操作正常、規則清楚、有完整遊玩流程。</td></tr>
+<tr><th scope="row">AI 協作、測試與程式理解</th><td>15</td><td>能說明修改需求及複測結果，解釋用到的程式邏輯。</td></tr>
+<tr><th scope="row">作品發表與溝通</th><td>10</td><td>清楚介紹議題與作品，說明如何讓目標玩家接觸作品。</td></tr>
+<tr><th scope="row">個人參與及反思</th><td>5</td><td>能說明自己的貢獻和學習成果。</td></tr>
+</tbody></table></div><p>依資料查證、規則設計和溝通表達評分。選題立場、試玩人數或票選人氣都不計分。</p>
+</section>
+<section id="closing">
+<h2>課程結語</h2>
+<div class="card">
+    <p>這學期，我們練習查證資訊，思考科技對生活的影響，也學會用程式把想法說清楚。</p>
+    <p>這一次，你們自己決定在意什麼、想讓誰看到，以及有哪些事情可以用遊戲讓人親自體驗。AI 可以幫忙製作，選題、查證、設計和修正都來自你們的判斷。</p>
+    <p>回頭看看玩家的第一句回饋。她看見了什麼？如果再有一位新玩家，你想讓她多看見什麼？</p>
+    <p><strong>Create something that matters.</strong><br>創造一些你認為值得存在的東西。</p>
+    </div>
+    <details class="card"><summary>教師課前準備</summary>
+    <p>先用課堂帳號確認可否使用 Gemini Canvas，以及同學能否互開測試連結。若分享受限，可用單一 HTML 檔在瀏覽器直接執行，課堂以本機輪流展出，再依班級安排彙整作品入口。課前抽查各組作品在未登入的情況下是否能遊玩，也可事先決定回饋如何交給創作者。</p>
+    <p>評量學生對議題的理解、查證、設計及溝通。學生可以從不同觀點提出有資料支持的解釋。</p>
+    <p><a href="https://support.google.com/gemini/answer/16047321?hl=zh-Hant" target="_blank" rel="noopener noreferrer">Gemini Canvas 官方說明 ↗</a></p></details>
+</section>
+
+</main>
+<footer>TFG · 資訊科技專題 · LEVEL 04　<a href="#feedback">玩家回饋</a> <a href="#rubric">繳交與評分</a></footer>
+<script>
+document.querySelectorAll('[data-copy]').forEach(button => {
+    button.addEventListener('click', async () => {
+        const field = document.getElementById(button.dataset.copy);
+        const status = button.parentElement.querySelector('.copy-status');
+        try {
+            await navigator.clipboard.writeText(field.value);
+            status.textContent = '已複製';
+        } catch {
+            field.focus();
+            field.select();
+            status.textContent = document.execCommand('copy') ? '已複製' : '文字已選取，請用鍵盤或長按複製。';
+        }
+    });
+});
+</script>
+</body>
+</html>

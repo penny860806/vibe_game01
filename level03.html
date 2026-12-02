@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="zh-Hant">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>LEVEL 03｜讓想法成為可以被體驗的遊戲</title>
+        <style>
+        :root{
+            --bg:#101922;
+            --panel:#192733;
+            --ink:#f3f5ed;
+            --muted:#b6c6cc;
+            --lime:#dcf77d;
+            --cyan:#80dfd2;
+            --line:#354752
+        }
+        *{
+            box-sizing:border-box
+        }
+        html{
+            scroll-behavior:smooth
+        }
+        body{
+            margin:0;
+            background:var(--bg);
+            color:var(--ink);
+            font:16px/1.75 system-ui,-apple-system,"Microsoft JhengHei",sans-serif
+        }
+        a{
+            color:var(--cyan)
+        }
+        button,.btn{
+            font:inherit;
+            cursor:pointer;
+            border:0;
+            border-radius:8px;
+            padding:10px 17px;
+            background:var(--lime);
+            color:#17221c;
+            font-weight:750;
+            text-decoration:none;
+            display:inline-block
+        }
+        button:focus-visible,a:focus-visible,input:focus-visible{
+            outline:3px solid var(--cyan);
+            outline-offset:4px
+        }
+        nav{
+            border-bottom:1px solid var(--line);
+            padding:14px 5%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:12px;
+            flex-wrap:wrap
+        }
+        nav a{
+            text-decoration:none;
+            font-size:14px;
+            margin-left:14px
+        }
+        main{
+            max-width:1060px;
+            margin:auto;
+            padding:0 24px
+        }
+        section{
+            padding:54px 0;
+            border-bottom:1px solid var(--line)
+        }
+        .eyebrow{
+            font:700 13px/1.5 monospace;
+            letter-spacing:2px;
+            color:var(--lime)
+        }
+        h1{
+            font-size:clamp(36px,6vw,72px);
+            line-height:1.12;
+            letter-spacing:-2px;
+            margin:18px 0
+        }
+        h2{
+            font-size:clamp(25px,4vw,38px);
+            line-height:1.3;
+            margin:8px 0 18px
+        }
+        h3{
+            margin:0 0 8px;
+            font-size:19px
+        }
+        p{
+            margin:8px 0 16px
+        }
+        .muted,small{
+            color:var(--muted)
+        }
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:14px
+        }
+        .card{
+            background:var(--panel);
+            border:1px solid var(--line);
+            border-radius:14px;
+            padding:20px
+        }
+        footer{
+            text-align:center;
+            padding:36px 20px;
+            color:var(--muted)
+        }
+        @media(max-width:720px){
+            .grid{
+                grid-template-columns:1fr
+            }
+            section{
+                padding:36px 0
+            }
+            nav a{
+                margin-left:0;
+                margin-right:12px
+            }
+        }
+        @media(prefers-reduced-motion:reduce){
+            html{
+                scroll-behavior:auto
+            }
+        }
+        #level-02 > .grid,
+        #level-02 > .topic-picker {
+            margin:16px 0
+        }
+        .topic-picker summary {
+            cursor:pointer;
+            color:var(--lime);
+            font-weight:750;
+            padding:6px 0
+        }
+        .topic-picker summary:focus-visible {
+            outline:3px solid var(--cyan);
+            outline-offset:4px
+        }
+        .topic-category {
+            border-top:1px solid var(--line);
+            padding:8px 0
+        }
+        .topic-category summary {
+            color:var(--cyan)
+        }
+        .topic-category ul {
+            margin:4px 0 10px;
+            padding-left:24px
+        }
+
+
+        section + section { margin-top:0 }
+        main > section { padding:32px 0 }
+        .card + .card, .stack > * + * { margin-top:14px }
+        .table-wrap { overflow-x:auto; margin:10px 0 }
+        table { border-collapse:collapse; width:100%; text-align:left }
+        th, td { padding:9px 10px; vertical-align:top; border-bottom:1px solid var(--line) }
+        th { color:var(--cyan) }
+        .topic-table th:first-child { width:19% }
+        .topic-table th:last-child { width:25% }
+        .topic-table strong { display:block; margin-bottom:3px }
+        .topic-category { margin:0 }
+        summary { cursor:pointer }
+        summary:focus-visible, textarea:focus-visible, input:focus-visible { outline:3px solid var(--cyan); outline-offset:3px }
+        .compact li { margin-bottom:7px }
+        .comparison { grid-template-columns:repeat(2,minmax(0,1fr)) }
+        .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 18px }
+        .form-grid label { display:block; margin:0 }
+        input[type=text], textarea { display:block; width:100%; background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:8px; font:inherit; padding:8px 11px; margin:4px 0 10px }
+        textarea { min-height:6em; resize:vertical }
+        .text-template { min-height:16em }
+        .actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px }
+        .copy-status { color:var(--cyan) }
+        @media(max-width:720px) {
+            .comparison, .form-grid { grid-template-columns:1fr }
+            .topic-table { min-width:500px }
+            th,td { padding:8px }
+        }
+
+</style>
+</head>
+<body>
+<nav aria-label="課程"><strong>TFG / CREATIVE COMPUTING</strong><div><a href="./index.html">01 Vibe Coding</a><a href="./level02.html">02 議題與企劃</a><a href="./level03.html" aria-current="page">03 製作與測試</a><a href="./level04.html">04 作品發表</a></div></nav>
+<main>
+<section id="level-03">
+<div class="eyebrow">LEVEL 03 / MAKE IT PLAYABLE</div>
+<h1>讓想法成為<br><span style="color:var(--lime)">可以被體驗的遊戲</span></h1>
+<p>帶著第二節的企劃進入製作。你們決定要傳達什麼、玩家如何操作，再請 AI 協助把規則做成網頁。今天先跑通一輪，接著測試規則和玩家實際理解到的議題。</p>
+<p class="actions"><a class="btn" href="#builder">填寫 Prompt</a><a class="btn outline" href="#testing">看測試表</a></p>
+</section><section id="prompt">
+<h2>3-1｜如何告訴 AI 我們想做什麼？</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="欄位、要說清楚的事"><table class=""><thead><tr><th scope="col">欄位</th><th scope="col">要說清楚的事</th></tr></thead><tbody>
+<tr><th scope="row">Why｜創作目的</th><td>為什麼要做這個遊戲？</td></tr>
+<tr><th scope="row">Who｜目標玩家</th><td>希望誰來玩？</td></tr>
+<tr><th scope="row">What｜遊戲內容</th><td>玩家扮演誰？要完成什麼？</td></tr>
+<tr><th scope="row">How｜遊戲規則</th><td>怎麼操作、怎麼回饋、何時結束？</td></tr>
+<tr><th scope="row">Style｜呈現方式</th><td>畫面、語言和介面要長什麼樣子？</td></tr>
+<tr><th scope="row">Impact｜預期影響</th><td>希望玩家玩完後理解什麼？</td></tr>
+</tbody></table></div>
+</section>
+<section id="builder">
+<h2>3-2｜遊戲 Prompt 產生器</h2>
+<p>把企劃填進欄位，預覽會即時更新。複製後可以貼到支援程式協作的 AI 工具，先做第一版。</p><div class="card"><div id="prompt-fields" class="form-grid"><div><label for="game-name">遊戲名稱</label><input id="game-name" type="text" placeholder="我只想準時到內湖上班！"></div><div><label for="game-topic">關注議題</label><input id="game-topic" type="text" placeholder="都市交通壅塞"></div><div><label for="game-why">創作理念</label><textarea id="game-why" placeholder="我們希望讓更多人理解……"></textarea></div><div><label for="game-audience">目標玩家</label><input id="game-audience" type="text" placeholder="高中生、一般通勤族"></div><div><label for="game-role">玩家角色</label><input id="game-role" type="text" placeholder="每天需要通勤的上班族"></div><div><label for="game-rules">遊戲操作與規則</label><textarea id="game-rules" placeholder="玩家可以選擇……不同選擇會造成……"></textarea></div><div><label for="game-end">遊戲結束條件</label><input id="game-end" type="text" placeholder="完成五天的通勤任務"></div><div><label for="game-style">視覺風格</label><input id="game-style" type="text" placeholder="復古像素風、繁體中文"></div><div><label for="game-facts">已查證的議題知識與來源</label><textarea id="game-facts" placeholder="寫下查證過的概念、來源和資料支持的範圍"></textarea></div><div><label for="game-impact">希望帶給玩家的影響</label><textarea id="game-impact" placeholder="希望玩家玩完後……"></textarea></div></div><label for="generated-prompt">產生的 Prompt</label>
+<textarea id="generated-prompt" class="text-template" readonly>你是一位網頁遊戲開發工程師。請協助我們製作一款具有教育或社會意義的原創網頁遊戲。
+
+遊戲名稱：（待填寫）
+關注議題：（待填寫）
+創作理念：（待填寫）
+目標玩家：（待填寫）
+玩家角色：（待填寫）
+遊戲操作與規則：（待填寫）
+遊戲結束條件：（待填寫）
+視覺風格：（待填寫）
+已查證的議題知識與來源：（待填寫）
+希望帶給玩家的影響：（待填寫）
+
+開發要求
+1. 使用原生 HTML、CSS 和 JavaScript，整合在單一 HTML 檔案。遊戲本身可用瀏覽器直接開啟，無須登入、資料庫、API 金鑰或外部套件。
+2. 提供操作說明、開始遊戲、互動、結果回饋與重新開始功能。
+3. 讓玩家從規則與回饋理解議題，並在結果畫面加入一個反思問題及議題說明頁的入口。
+4. 保留已查證的來源，缺少資料時標示待查證。遊戲設計的事件、機率與數據請標示為虛構或模擬。
+5. 先完成一個簡單而可操作的版本，再調整其他功能。
+6. 完成後解釋核心變數、條件判斷和遊戲邏輯，並提供測試建議。</textarea>
+<div class="actions"><button type="button" data-copy="generated-prompt">複製完整 Prompt</button><span class="copy-status" role="status"></span></div><p><a href="https://aistudio.google.com/apps" target="_blank" rel="noopener noreferrer">開啟 Google AI Studio ↗</a> </p></div>
+</section>
+<section id="versions">
+<h2>3-3｜從第一版慢慢改進</h2>
+<div class="grid"><article class="card"><h3>Version 1.0｜先讓遊戲可以玩</h3><p>完成操作、規則、回饋、結束與重來，先跑通一輪。</p></article><article class="card"><h3>Version 2.0｜讓規則帶出議題</h3><p>確認資訊準確，請同學試玩，從她的回答檢查規則有沒有傳達原本的構想。</p></article><article class="card"><h3>Version 3.0｜讓操作更順</h3><p>依試玩結果改善畫面、難度、音效和操作細節。</p></article></div><p>先把目標訂為一個兩分鐘內可完成、運作順暢的遊戲。</p>
+</section>
+<section id="testing">
+<h2>3-4｜測試程式與玩家理解</h2>
+<div class="table-wrap" tabindex="0" role="region" aria-label="測試項目、確認內容"><table class=""><thead><tr><th scope="col">測試項目</th><th scope="col">確認內容</th></tr></thead><tbody>
+<tr><th scope="row">功能</th><td>開始、操作和按鈕是否正常？</td></tr>
+<tr><th scope="row">規則</th><td>分數、狀態和結果是否符合企劃？</td></tr>
+<tr><th scope="row">邊界</th><td>分數為零、時間結束、快速連按時會發生什麼？</td></tr>
+<tr><th scope="row">重啟</th><td>計時、分數和事件有沒有正確重置？</td></tr>
+<tr><th scope="row">資料查證</th><td>事實和來源是否正確？模擬數值是否清楚標示？</td></tr>
+<tr><th scope="row">理念</th><td>請同學直接試玩，再問她從玩法看懂了什麼。</td></tr>
+</tbody></table></div><h3>記錄至少兩次測試與修改</h3><div class="table-wrap" tabindex="0" role="region" aria-label="發現的問題、我們如何要求 AI 修改？、修改後如何複測？"><table class=""><thead><tr><th scope="col">發現的問題</th><th scope="col">我們如何要求 AI 修改？</th><th scope="col">修改後如何複測？</th></tr></thead><tbody>
+<tr><th scope="row">遊戲結束後仍能操作</th><td>結束時停止接受遊戲操作</td><td>結束後連按操作鍵，確認狀態無變化。</td></tr>
+<tr><th scope="row">玩家讀不懂交通容量的回饋</th><td>補上乘載人數和容量是怎麼算的</td><td>讓同學再玩一次，請她用自己的話解釋結果。</td></tr>
+</tbody></table></div><div class="card"><label for="test-log">開發紀錄範本</label>
+<textarea id="test-log" class="text-template" readonly>修改 1
+發現的問題：
+我們給 AI 的修改指令：
+修改後的複測步驟與結果：
+
+修改 2
+發現的問題：
+我們給 AI 的修改指令：
+修改後的複測步驟與結果：</textarea>
+<div class="actions"><button type="button" data-copy="test-log">複製開發紀錄</button><span class="copy-status" role="status"></span></div></div>
+</section>
+<section id="code">
+<h2>3-5｜在作品裡找回學過的程式概念</h2>
+<p>挑至少兩個你在作品中實際用到的概念，找出程式片段，再用自己的話說明它們如何影響遊戲。可以先請 AI 協助定位。</p>
+    <blockquote>請讀目前的遊戲程式碼，找出與變數、條件判斷、迴圈和陣列有關的片段，說明每段會怎麼影響遊戲。若沒有用到某個概念，請直接指出。請使用高一學生能理解的說法。</blockquote><div class="table-wrap" tabindex="0" role="region" aria-label="程式概念、遊戲中的應用"><table class=""><thead><tr><th scope="col">程式概念</th><th scope="col">遊戲中的應用</th></tr></thead><tbody>
+<tr><th scope="row">變數</th><td>記錄分數、生命值、剩餘時間</td></tr>
+<tr><th scope="row">條件判斷</th><td>決定過關、結束或觸發事件</td></tr>
+<tr><th scope="row">迴圈</th><td>逐一更新或檢查多個物件</td></tr>
+<tr><th scope="row">陣列</th><td>儲存關卡、角色、事件或道具</td></tr>
+</tbody></table></div>
+</section>
+<section id="ethics">
+<h2>AI 創作守則</h2>
+<ol class="compact">
+<li><strong>查證事實。</strong>回到可追溯的資料核對事件、歷史、科學資訊與數據。</li>
+<li><strong>尊重創作。</strong>用自製或有許可的素材與程式，依授權標示作者和來源。</li>
+<li><strong>保護隱私。</strong>用虛構角色和情境，避免把同學的姓名、照片與個人經歷放進 AI。</li>
+<li><strong>尊重議題中的人。</strong>以制度、預防、求助或支持來設計規則。真實受害經歷與災難傷亡請保留當事人的尊嚴。</li>
+<li><strong>標示模擬。</strong>自行設定的數值、機率或虛構事件，在遊戲和說明頁均標清楚。</li>
+<li><strong>呈現不同觀點。</strong>有爭議的公共議題請交代資料支持的範圍，把相關角色的需求與取捨說清楚。引用事實，尊重不同立場。</li>
+<li><strong>為作品負責。</strong>自行檢查 AI 輔助產生的內容和操作結果。</li>
+</ol><details class="card"><summary>TO DO</summary><div class="table-wrap" tabindex="0" role="region" aria-label="時間、活動"><table class=""><thead><tr><th scope="col">no</th><th scope="col">活動</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>確認企劃和這節的開發目標</td></tr>
+<tr><th scope="row">2</th><td>填寫 Prompt，生成第一版遊戲</td></tr>
+<tr><th scope="row">3</th><td>實際試玩、查證、修改並複測</td></tr>
+<tr><th scope="row">4</th><td>整理修改紀錄和程式概念(學習歷程檔案)，保存 HTML</td></tr>
+</tbody></table></div></details><p><a class="btn" href="./level04.html">前往Level 04｜展覽與發表</a></p>
+</section>
+
+</main>
+<footer>TFG · 資訊科技專題 · LEVEL 03　<a href="#builder">Prompt 產生器</a> <a href="#testing">測試與修改</a></footer>
+<script>
+document.querySelectorAll('[data-copy]').forEach(button => {
+    button.addEventListener('click', async () => {
+        const field = document.getElementById(button.dataset.copy);
+        const status = button.parentElement.querySelector('.copy-status');
+        try {
+            await navigator.clipboard.writeText(field.value);
+            status.textContent = '已複製';
+        } catch {
+            field.focus();
+            field.select();
+            status.textContent = document.execCommand('copy') ? '已複製' : '文字已選取，請用鍵盤或長按複製。';
+        }
+    });
+});
+
+const promptFields = [["game-name", "遊戲名稱"], ["game-topic", "關注議題"], ["game-why", "創作理念"], ["game-audience", "目標玩家"], ["game-role", "玩家角色"], ["game-rules", "遊戲操作與規則"], ["game-end", "遊戲結束條件"], ["game-style", "視覺風格"], ["game-facts", "已查證的議題知識與來源"], ["game-impact", "希望帶給玩家的影響"]];
+const promptOutput = document.getElementById('generated-prompt');
+document.getElementById('prompt-fields').addEventListener('input', () => {
+    const entries = promptFields.map(([id, label]) => {
+        const value = document.getElementById(id).value.trim() || '（待填寫）';
+        return label + '：' + value;
+    });
+    promptOutput.value = [
+        "你是一位網頁遊戲開發工程師。請協助我們製作一款具有教育或社會意義的原創網頁遊戲。",
+        entries.join('\n'),
+        "開發要求\n1. 使用原生 HTML、CSS 和 JavaScript，整合在單一 HTML 檔案。遊戲本身可用瀏覽器直接開啟，無須登入、資料庫、API 金鑰或外部套件。\n2. 提供操作說明、開始遊戲、互動、結果回饋與重新開始功能。\n3. 讓玩家從規則與回饋理解議題，並在結果畫面加入一個反思問題及議題說明頁的入口。\n4. 保留已查證的來源，缺少資料時標示待查證。遊戲設計的事件、機率與數據請標示為虛構或模擬。\n5. 先完成一個簡單而可操作的版本，再調整其他功能。\n6. 完成後解釋核心變數、條件判斷和遊戲邏輯，並提供測試建議。"
+    ].join('\n\n');
+});
+</script>
+</body>
+</html>
