@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="zh-Hant">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>LEVEL 02｜用遊戲，讓更多人認識一個議題</title>
+        <style>
+        :root{
+            --bg:#101922;
+            --panel:#192733;
+            --ink:#f3f5ed;
+            --muted:#b6c6cc;
+            --lime:#dcf77d;
+            --cyan:#80dfd2;
+            --line:#354752
+        }
+        *{
+            box-sizing:border-box
+        }
+        html{
+            scroll-behavior:smooth
+        }
+        body{
+            margin:0;
+            background:var(--bg);
+            color:var(--ink);
+            font:16px/1.75 system-ui,-apple-system,"Microsoft JhengHei",sans-serif
+        }
+        a{
+            color:var(--cyan)
+        }
+        button,.btn{
+            font:inherit;
+            cursor:pointer;
+            border:0;
+            border-radius:8px;
+            padding:10px 17px;
+            background:var(--lime);
+            color:#17221c;
+            font-weight:750;
+            text-decoration:none;
+            display:inline-block
+        }
+        button:focus-visible,a:focus-visible,input:focus-visible{
+            outline:3px solid var(--cyan);
+            outline-offset:4px
+        }
+        nav{
+            border-bottom:1px solid var(--line);
+            padding:14px 5%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:12px;
+            flex-wrap:wrap
+        }
+        nav a{
+            text-decoration:none;
+            font-size:14px;
+            margin-left:14px
+        }
+        main{
+            max-width:1060px;
+            margin:auto;
+            padding:0 24px
+        }
+        section{
+            padding:54px 0;
+            border-bottom:1px solid var(--line)
+        }
+        .eyebrow{
+            font:700 13px/1.5 monospace;
+            letter-spacing:2px;
+            color:var(--lime)
+        }
+        h1{
+            font-size:clamp(36px,6vw,72px);
+            line-height:1.12;
+            letter-spacing:-2px;
+            margin:18px 0
+        }
+        h2{
+            font-size:clamp(25px,4vw,38px);
+            line-height:1.3;
+            margin:8px 0 18px
+        }
+        h3{
+            margin:0 0 8px;
+            font-size:19px
+        }
+        p{
+            margin:8px 0 16px
+        }
+        .muted,small{
+            color:var(--muted)
+        }
+        .grid{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:14px
+        }
+        .card{
+            background:var(--panel);
+            border:1px solid var(--line);
+            border-radius:14px;
+            padding:20px
+        }
+        footer{
+            text-align:center;
+            padding:36px 20px;
+            color:var(--muted)
+        }
+        @media(max-width:720px){
+            .grid{
+                grid-template-columns:1fr
+            }
+            section{
+                padding:36px 0
+            }
+            nav a{
+                margin-left:0;
+                margin-right:12px
+            }
+        }
+        @media(prefers-reduced-motion:reduce){
+            html{
+                scroll-behavior:auto
+            }
+        }
+        #level-02 > .grid,
+        #level-02 > .topic-picker {
+            margin:16px 0
+        }
+        .topic-picker summary {
+            cursor:pointer;
+            color:var(--lime);
+            font-weight:750;
+            padding:6px 0
+        }
+        .topic-picker summary:focus-visible {
+            outline:3px solid var(--cyan);
+            outline-offset:4px
+        }
+        .topic-category {
+            border-top:1px solid var(--line);
+            padding:8px 0
+        }
+        .topic-category summary {
+            color:var(--cyan)
+        }
+        .topic-category ul {
+            margin:4px 0 10px;
+            padding-left:24px
+        }
+
+        section + section { margin-top:0 }
+        main > section { padding:32px 0 }
+        .card + .card, .stack > * + * { margin-top:14px }
+        .table-wrap { overflow-x:auto; margin:10px 0 }
+        table { border-collapse:collapse; width:100%; text-align:left }
+        th, td { padding:9px 10px; vertical-align:top; border-bottom:1px solid var(--line) }
+        th { color:var(--cyan) }
+        .topic-table th:first-child { width:19% }
+        .topic-table th:last-child { width:25% }
+        .topic-table strong { display:block; margin-bottom:3px }
+        .topic-category { margin:0 }
+        summary { cursor:pointer }
+        summary:focus-visible, textarea:focus-visible, input:focus-visible { outline:3px solid var(--cyan); outline-offset:3px }
+        .compact li { margin-bottom:7px }
+        .comparison { grid-template-columns:repeat(2,minmax(0,1fr)) }
+        .form-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 18px }
+        .form-grid label { display:block; margin:0 }
+        input[type=text], textarea { display:block; width:100%; background:var(--bg); color:var(--ink); border:1px solid var(--line); border-radius:8px; font:inherit; padding:8px 11px; margin:4px 0 10px }
+        textarea { min-height:6em; resize:vertical }
+        .text-template { min-height:16em }
+        .actions { display:flex; align-items:center; flex-wrap:wrap; gap:10px }
+        .copy-status { color:var(--cyan) }
+        @media(max-width:720px) {
+            .comparison, .form-grid { grid-template-columns:1fr }
+            .topic-table { min-width:500px }
+            th,td { padding:8px }
+        }
+
+</style>
+    </head>
+<body>
+<nav aria-label="課程"><strong>TFG / CREATIVE COMPUTING</strong><div><a href="./index.html">01 Vibe Coding</a><a href="./level02.html" aria-current="page">02 議題與企劃</a><a href="./level03.html">03 製作與測試</a><a href="./level04.html">04 作品發表</a></div></nav>
+<main>
+
+<section id="level-02">
+<div class="eyebrow">LEVEL 02 / GAME FOR CHANGE</div>
+<h1>用遊戲，讓更多人<br><span style="color:var(--lime)">認識一個議題</span></h1>
+<p>第一節，你做出了一個能操作、會給回饋的遊戲。這一節，選一件你們想讓更多人認識的事，想想誰會來玩，以及玩家可以透過哪個選擇或結果理解它。</p>
+<p>你們可以介紹家鄉、分享一段歷史、推廣文化或科學知識，也可以從交通、生活成本或校園日常出發。翻翻歷史、地理、公民或生物課本，把印象深刻的概念變成玩家能體驗的情境。</p>
+<p class="actions"><a class="btn" href="#examples">看遊戲參考</a><a class="btn outline" href="#topics">找議題靈感</a><a class="btn outline" href="#proposal">分組企劃</a></p>
+</section>
+<section id="examples">
+<h2>2-1｜遊戲也可以是一種表達方式</h2>
+<p>選一到兩個作品觀察。玩家做了什麼？哪一條規則或哪一次回饋讓你對議題多懂一點？標示「官方遊戲介紹」的作品可以直接閱讀介紹。</p><div class="grid"><article class="card">
+<h3>Google Interland｜在遊戲裡練習資訊素養</h3>
+<p>透過四座島的挑戰，練習辨識可疑訊息、選擇分享對象、保護帳號，以及在網路上友善互動。</p>
+<p class="muted">核心概念　媒體識讀、個資與帳號安全、數位公民</p>
+<p><strong>觀察提問</strong>　挑一座島試玩。遊戲怎麼回應你的選擇？這個回饋能幫你在現實生活中做什麼判斷？</p>
+<a href="https://beinternetawesome.withgoogle.com/en_us/interland" target="_blank" rel="noopener noreferrer">遊戲網站（英文）↗</a>
+</article><article class="card"><h3>全能古蹟燒毀王｜古蹟保存的議題作品</h3><p>觀察作者怎麼用遊戲、標題和後續資料吸引讀者認識歷史建物保存議題。</p><p class="muted">核心概念　議題呈現與推廣</p><a href="https://shaohui.simpleinfo.cc/more/" target="_blank" rel="noopener noreferrer">作品網站 ↗</a></article><article class="card"><h3>SPENT｜如果你的錢不夠用</h3><p>在有限收入下決定怎麼處理住房、工作、醫療和日常開支。</p><p class="muted">核心概念　生活成本、貧窮與社會資源</p><a href="https://playspent.org/" target="_blank" rel="noopener noreferrer">遊戲網站 ↗</a></article><article class="card"><h3>Stop Disasters!｜在災害來臨之前</h3><p>配置有限經費，做防災建設與社區規劃，再觀察結果。</p><p class="muted">核心概念　防災、自然災害與資源分配</p><a href="https://www.stopdisastersgame.org/" target="_blank" rel="noopener noreferrer">遊戲網站 ↗</a></article><article class="card"><h3>Papers, Please｜規則與人性之間</h3><p>扮演虛構國家的邊境審查員，在規定、生活壓力與道德抉擇中做決定。</p><p class="muted">核心概念　人權、制度與道德兩難</p><a href="https://papersplea.se/" target="_blank" rel="noopener noreferrer">官方遊戲介紹 ↗</a></article><article class="card"><h3>Never Alone｜用遊戲認識一種文化</h3><p>跟著 Nuna 和 Fox 的冒險接觸阿拉斯加 Iñupiat 族的故事與文化。</p><p class="muted">核心概念　地方知識、文化傳承與多元文化</p><a href="https://www.neveralonegame.com/" target="_blank" rel="noopener noreferrer">官方遊戲介紹 ↗</a></article><article class="card"><h3>Bad News｜假訊息是怎麼傳播的？</h3><p>透過虛構的資訊傳播情境，辨認常見的誤導手法。</p><p class="muted">核心概念　媒體識讀、查證與社群傳播</p><a href="https://www.getbadnews.com/en" target="_blank" rel="noopener noreferrer">遊戲網站 ↗</a></article><article class="card"><h3>4388 小遊戲</h3><p>這是一個網頁遊戲集合。觀察分類、搜尋和作品標題怎麼讓玩家找到有興趣的遊戲。</p><p class="muted">核心概念　議題呈現與推廣</p><a href="https://4388.fun/" target="_blank" rel="noopener noreferrer">作品網站 ↗</a></article></div>
+</section>
+<section id="rules">
+<h2>2-2｜遊戲規則怎麼帶出議題？</h2>
+<p>以海洋垃圾為例，比較這兩種設計。簡單的接接樂、迷宮或益智遊戲也能傳達議題，取決於玩家的操作會帶來什麼回饋。</p><div class="grid comparison"><article class="card"><h3>A｜海洋垃圾接接樂</h3><p>接到垃圾加分，時間一到跳出「請愛護海洋」。玩家練習接取，對垃圾從哪裡來則沒有新的線索。</p></article><article class="card"><h3>B｜拯救海洋計畫</h3><p>以有限預算選擇淨灘、減塑或攔截。每輪顯示新流入的垃圾和剩餘量，讓玩家比較清理現有垃圾和減少源頭的效果。</p></article></div><ul class="compact"><li>換掉圖片和角色後，哪些規則仍和議題有關？</li><li>玩家在哪個操作或結果中理解議題？</li><li>玩完後，玩家多知道了什麼，或會提出什麼問題？</li></ul>
+</section>
+<section id="topics">
+<h2>2-3｜議題靈感庫</h2>
+<details class="card topic-picker"><summary>想不到議題嗎？這裡有一些靈感</summary><p>先選大主題，再看小題。這些是可自由取用的創作方向。請用自己的研究問題、角色與規則，並註明參考來源。部分標有「從……發想」的題目取自<a href="https://boyauc.github.io/gailearn-competition/secondary/" target="_blank"> 115 年度中學生 AI 學習應用競賽高中組</a>的作品題名。</p><p>涉及真實災害時，聚焦安全教育、制度改善和風險辨識，以虛構場景呈現選擇。</p><details class="topic-category" name="issue-category"><summary>交通安全、通勤與公共運輸</summary><div class="table-wrap" tabindex="0" role="region" aria-label="議題、遊戲構想、希望傳達的理念"><table class="topic-table"><thead><tr><th scope="col">議題</th><th scope="col">遊戲構想</th><th scope="col">希望傳達的理念</th></tr></thead><tbody>
+<tr><th scope="row">行人安全</th><td><strong>校門口的路口，怎麼改才好走？</strong>選一個熟悉的路口當原型，讓玩家調整行人穿越位置、號誌秒數或轉角視線。用模擬結果比較行人等待時間、過街距離和人車動線重疊的地方，再說明改法照顧到了誰。</td><td>大眾運輸應回應不同使用者的需求</td></tr>
+<tr><th scope="row">捷運公共安全</th><td><strong>捷運遇到隨機攻擊，怎麼保護自己？</strong>用虛構的車廂和車站練習判斷：能安全離開時先遠離危險，安全時再求助。車廂內可用緊急對講機，車站內可通知站務人員。玩家練習簡短說明所在位置、發生什麼事與是否有人受傷。畫面以文字和圖示呈現。
+                                <br><a href="https://www.gov.taipei/News_Content.aspx?n=F0DDAF49B89E9413&amp;s=9F5E6C36DA57199C&amp;sms=72544237BBE4C5F6" target="_blank" rel="noopener noreferrer">臺北捷運｜異常事件通報</a></td><td>看懂求助設備並練習清楚通報</td></tr>
+<tr><th scope="row">車站無障礙</th><td><strong>同一個車站，誰比較難得到協助？</strong>讓玩家檢查虛構車站的文字廣播、指標和求助設備，再選一項改善方式。從聽障者、行動不便者和初次搭車的人出發，看看誰更容易理解資訊和求助。</td><td>資訊和設備的設計會影響求助機會</td></tr>
+<tr><th scope="row">通學可及性</th><td><strong>我家離學校有多遠？</strong>同樣是上學，住在不同地方的學生，能用的交通方式和花費的時間有什麼不同？</td><td>不同地區的通勤條件不同</td></tr>
+<tr><th scope="row">高齡友善候車</th><td><strong>公車站牌搬走以後</strong>從「消失的公車亭」發想。讓玩家沿著長者的一段日常路線，選擇在哪裡加座椅、遮蔭或易讀的候車資訊。</td><td>候車設施如何支持不同乘客</td></tr>
+<tr><th scope="row">自駕車</th><td><strong>自駕車看得懂這個路口嗎？</strong>在虛構街景中，把雨天、施工改道和臨時指揮變成情境卡。玩家扮演測試員，決定讓測試車繼續、減速或停下，並在回饋中比較系統看到了什麼、遺漏了什麼。查資料時，先分辨自動駕駛和駕駛輔助。
+                                <br><a href="https://www.motc.gov.tw/ch/app/data/view?id=14&amp;module=news&amp;serno=5e132611-e24d-4759-a90a-31d7c0512024" target="_blank" rel="noopener noreferrer">交通部｜駕駛輔助系統說明</a></td><td>理解系統感知限制與人機分工</td></tr>
+<tr><th scope="row">無照駕駛</th><td><strong>沒有駕照，還能怎麼回家？</strong>從無照駕駛切入。散場後有人提議借車，讓玩家比較等公車、結伴搭車與聯絡可信任的大人接送等方案。用時間、費用與安全安排呈現取捨，再想想哪些交通服務能讓安全方案更容易使用。</td><td>辨認同儕壓力與替代交通方案</td></tr>
+<tr><th scope="row">鐵路平交道安全</th><td>平交道管理員。依圖示讀取警示，安排虛構路口的通行輪次。</td><td>理解警示與人車動線協調。</td></tr>
+<tr><th scope="row">內湖交通壅塞</th><td>內湖通勤大作戰。選搭車方式和出發時段，比較旅行時間。</td><td>觀察個人決策和整體路網的關係。</td></tr>
+<tr><th scope="row">國道連假塞車</th><td>收假回家之路。選擇出發時間和交通工具，觀察不同時間的需求分布。</td><td>理解尖峰分流。</td></tr>
+<tr><th scope="row">偏鄉交通</th><td>偏鄉公車路線設計師。用固定班次連接虛構村落、學校與診所。</td><td>比較載客量與服務可及性。</td></tr>
+</tbody></table></div></details>
+<details class="topic-category" name="issue-category"><summary>城市生活與公共服務</summary><div class="table-wrap" tabindex="0" role="region" aria-label="議題、遊戲構想、希望傳達的理念"><table class="topic-table"><thead><tr><th scope="col">議題</th><th scope="col">遊戲構想</th><th scope="col">希望傳達的理念</th></tr></thead><tbody>
+<tr><th scope="row">1999 陳情與公共服務</th><td><strong>如果今天由你接 1999？</strong>參考公視的陳情地圖，從路燈、垃圾、噪音等類別挑幾種，改編成虛構案件。讓玩家在有限人力下排處理順序，結算哪些問題解決了、哪些居民還在等。查資料時也想一想：通報件數多，能告訴我們什麼？還需要哪些資料來判斷急迫性？
+                                <br><a href="https://news.pts.org.tw/projects/2026-election/hotline-1999/" target="_blank" rel="noopener noreferrer">公視新聞｜1999 陳情地圖</a></td><td>比較陳情件數、急迫性與資源分配</td></tr>
+<tr><th scope="row">都市熱環境</th><td><strong>夏天哪一條路走起來比較涼？</strong>比較有樹蔭、騎樓或大片柏油的路線，想想行人會怎麼選。</td><td>從路線比較理解公共空間的遮蔭需求</td></tr>
+<tr><th scope="row">都市熱島效應</th><td>幫城市降溫。配置綠地、水域與建物，對照簡化的溫度模型。</td><td>土地利用會改變熱環境。</td></tr>
+<tr><th scope="row">觀光超載</th><td>小島觀光經營計畫。調整每日接待人數、交通與公共設施。</td><td>比較收入、遊客體驗和居民負擔。</td></tr>
+<tr><th scope="row">人口老化</th><td>高齡友善城市。配置休息座位、易讀指標及日常服務。</td><td>理解城市空間如何回應人口變化。</td></tr>
+<tr><th scope="row">公共預算</th><td>如果你有一百萬元。以不同居民需求為起點，分配虛構公共預算。</td><td>辨識資源分配的受益者與未滿足需求。</td></tr>
+</tbody></table></div></details>
+<details class="topic-category" name="issue-category"><summary>人權、性別與平等參與</summary><div class="table-wrap" tabindex="0" role="region" aria-label="議題、遊戲構想、希望傳達的理念"><table class="topic-table"><thead><tr><th scope="col">議題</th><th scope="col">遊戲構想</th><th scope="col">希望傳達的理念</th></tr></thead><tbody>
+<tr><th scope="row">平等參與</th><td><strong>校園活動，誰有機會參加？</strong>從平等參與出發，讓玩家檢查虛構活動的場地、費用、報名方式和資訊語言。選一項先改，再比較哪些學生多了一個參加的機會、哪些障礙還在。</td><td>不同的制度門檻會影響人們能否參加</td></tr>
+<tr><th scope="row">阿富汗女性受教權</th><td><strong>一張課表，誰有機會上完？</strong>阿富汗的女孩與女性被禁止接受中等與高等教育。玩家可以扮演規劃社區學習方案的人，在師資、教材、時間等條件下安排課程。結算時看看：哪些人有了學習機會？哪些制度上的限制仍然存在？
+                                <br><a href="https://www.unicef.org/afghanistan/press-releases/unesco-and-unicef-urge-action-protect-right-education-afghanistan" target="_blank" rel="noopener noreferrer">UNESCO 與 UNICEF｜阿富汗受教權</a></td><td>理解學習機會與制度限制</td></tr>
+<tr><th scope="row">月經貧窮</th><td><strong>月經貧窮｜生理用品放在哪裡才拿得到？</strong>遇到生理期時，有人難以負擔用品，也有人找不到能安心更換、清潔或丟棄用品的地方。玩家可以在有限預算下，替虛構校園規劃免費用品、補充點、廁所隱私和清潔設備。讓幾位需求不同的虛構學生試走，再看還有誰用不到這些資源。
+                                <br><a href="https://www.unicef.org/wash/menstrual-hygiene" target="_blank" rel="noopener noreferrer">UNICEF｜月經健康與衛生</a></td><td>看見用品、設施與隱私的可及性</td></tr>
+<tr><th scope="row">出生環境與生活機會</th><td><strong>作品參考｜《80 億分之 1》</strong>是他人作品，可以觀察它如何讓玩家注意到出生環境與生活機會的差異。如果也想做類似議題，請自訂一個問題與玩法。例如，選一座城市的兩個地區，查有哪些交通工具可以抵達醫院，再讓玩家比較不同時段可用的路線。</td><td>從原創問題探索地理或資源差異</td></tr>
+<tr><th scope="row">性別平等</th><td><strong>性別平等｜誰可以當隊長？</strong>讓玩家替校園活動分配隊長、技術、主持與後勤工作。先看只有角色姓名的名單，再加入意願、經驗和希望練習的技能，看看分工會怎麼改、誰有機會嘗試以前沒做過的工作。</td><td>觀察分工時的成見與練習機會</td></tr>
+<tr><th scope="row">無障礙環境</th><td>一條不容易走的路，也可做成「從校門口到教室」。比較入口、坡道、電梯和路標的配置。</td><td>發現公共與校園空間裡的使用障礙。</td></tr>
+<tr><th scope="row">刻板印象</th><td>標籤之外。讓玩家先看到單一標籤，再逐步取得角色的自述與實際經歷。</td><td>思考有限資訊如何形成偏見。</td></tr>
+<tr><th scope="row">社會排斥</th><td>誰被留在門外？讓玩家比較兩套虛構報名制度，查看各種角色的參與機會。</td><td>辨識制度和偏見的影響。</td></tr>
+<tr><th scope="row">薰衣草恐慌</th><td>從歷史檔案整理事件時間線，讓玩家把政策、受影響者的經歷與後續倡議配對。</td><td>理解身分歧視如何進入公共制度。<br><a href="https://www.archives.gov/research/lgbt/federal-employment" target="_blank" rel="noopener noreferrer">美國國家檔案館 ↗</a></td></tr>
+</tbody></table></div></details>
+<details class="topic-category" name="issue-category"><summary>健康、勞動與照護</summary><div class="table-wrap" tabindex="0" role="region" aria-label="議題、遊戲構想、希望傳達的理念"><table class="topic-table"><thead><tr><th scope="col">議題</th><th scope="col">遊戲構想</th><th scope="col">希望傳達的理念</th></tr></thead><tbody>
+<tr><th scope="row">護理師工作日常</th><td><strong>上班不要吃鳳梨</strong>從護理師的工作日常出發，一個班次同時有幾件事要處理時，哪些事得先做？</td><td>理解多項照護工作並行時的排序</td></tr>
+<tr><th scope="row">家庭照顧與高齡照護</th><td><strong>誰有空照顧家人？</strong>在上課、上班與照護的時間撞在一起時，家人可以怎麼分工？</td><td>理解照顧工作與時間、資源的分配</td></tr>
+<tr><th scope="row">護理勞動負荷</th><td><strong>誰來接住忙不過來的人？</strong>從「誰來守護護理師？」發想。讓玩家協調支援、交班與休息時段，看看調整班表如何同時影響照護與工作負荷。</td><td>比較班表對工作與照護品質的影響</td></tr>
+<tr><th scope="row">生活壓力</th><td><strong>靜山寺・上山放下，下山帶走</strong>如果上山時背著最近的壓力，你想在途中停在哪裡？下山時又想帶走什麼？</td><td>察覺自己需要怎樣的休息</td></tr>
+<tr><th scope="row">課後時間分配</th><td><strong>放學後的兩小時</strong>當作業、社團、朋友和休息都需要時間，你會怎麼安排？</td><td>理解有限時間下的取捨</td></tr>
+<tr><th scope="row">睡眠不足</th><td>高中生的一天。分配通勤、學習、休閒和睡眠時間，觀察虛構角色的日程變化。</td><td>理解睡眠與時間分配。</td></tr>
+<tr><th scope="row">考試壓力</th><td>我的精力值不夠用了。安排讀書、休息與求助，找出角色可以維持的節奏。</td><td>看見壓力與休息的關係。</td></tr>
+<tr><th scope="row">傳染病與公共衛生</th><td>校園健康管理員。替虛構校園安排洗手宣導、健康資訊與缺席時的學習支持。</td><td>理解日常預防與照顧同學的重要性。</td></tr>
+<tr><th scope="row">抗藥性與用藥素養</th><td>細菌生存模擬。用抽象色塊或科普卡解釋何謂抗藥性，讓玩家配對可靠資訊與常見迷思。</td><td>理解遵循醫療專業用藥指示的理由。<br><a href="https://www.cdc.gov.tw/Category/ListContent/Hh094B49-DRwe2RR4eFfrQ?uaId=qXD8NcDMejqWv6b0UhrpIw" target="_blank" rel="noopener noreferrer">疾管署｜正確使用抗生素 ↗</a></td></tr>
+</tbody></table></div></details>
+<details class="topic-category" name="issue-category"><summary>心理健康、社會情緒學習與拒毒</summary><div class="table-wrap" tabindex="0" role="region" aria-label="議題、遊戲構想、希望傳達的理念"><table class="topic-table"><thead><tr><th scope="col">議題</th><th scope="col">遊戲構想</th><th scope="col">希望傳達的理念</th></tr></thead><tbody>
+<tr><th scope="row">社會情緒學習</th><td><strong>社會情緒學習（SEL）｜小組吵起來了</strong>小組報告前，有人臨時改了大家的分工。讓玩家辨認各角色的感受，試著暫停、說出需求、聽對方解釋或重談分工，再看這些選擇怎麼影響合作。</td><td>練習辨認感受、聆聽與共同做決定</td></tr>
+<tr><th scope="row">憂鬱症與支持</th><td><strong>憂鬱症｜當朋友需要支持</strong>以虛構對話練習如何關心一位最近感到不好受的朋友。玩家可以先傾聽、詢問對方需要什麼，或陪同尋找可信任的大人、輔導老師和專業協助。回饋聚焦對話有沒有打開求助的可能。
+                                <br><a href="https://wellbeing.mohw.gov.tw/nor/pstunt/1/3111" target="_blank" rel="noopener noreferrer">衛福部｜憂鬱找上門，我該怎麼辦？</a></td><td>練習傾聽並認識求助管道</td></tr>
+<tr><th scope="row">毒品防制</th><td><strong>毒品防制｜朋友遞來來源不明的東西</strong>用虛構聚會呈現同儕壓力。玩家練習拒絕、離開現場、聯絡可信任的人，也想想同行的朋友可以怎麼支持彼此。
+                                <br><a href="https://enc.moe.edu.tw/home" target="_blank" rel="noopener noreferrer">教育部｜防制學生藥物濫用資源網</a></td><td>練習拒絕來源不明物品和同儕支持</td></tr>
+<tr><th scope="row">課堂合作</th><td>四個人的小組報告。交換組員的時間表和分工偏好，再協調截止時間與互相支援的方式。</td><td>理解公平分工與溝通。</td></tr>
+</tbody></table></div></details>
+<details class="topic-category" name="issue-category"><summary>數位安全、詐騙與個資</summary><div class="table-wrap" tabindex="0" role="region" aria-label="議題、遊戲構想、希望傳達的理念"><table class="topic-table"><thead><tr><th scope="col">議題</th><th scope="col">遊戲構想</th><th scope="col">希望傳達的理念</th></tr></thead><tbody>
+<tr><th scope="row">AI 仿聲與詐騙</th><td><strong>電話裡真的是我同學嗎？</strong>用文字模擬 AI 仿聲求助或假冒親友的訊息。玩家可以先停下交易，用平常就知道的聯絡方式回撥本人，或向 165 求證。回饋指出哪一個動作提供了獨立證據。
+                                <br><a href="https://wwwcdn.npa.gov.tw/ch/app/video/view?id=2275&amp;module=video&amp;serno=3328b46f-c588-44c9-a1fa-9f54adcade3f" target="_blank" rel="noopener noreferrer">警政署｜AI 深偽防詐</a></td><td>從獨立聯絡管道查證身分</td></tr>
+<tr><th scope="row">釣魚訊息與帳號安全</th><td><strong>這個連結要點嗎？</strong>用虛構包裹簡訊或假抽獎練習從官方管道確認通知。再出一關讓玩家為虛構帳號設定不同密碼與兩步驟驗證，看看單一帳密外洩時會影響多少服務。
+                                <br><a href="https://165.npa.gov.tw/" target="_blank" rel="noopener noreferrer">警政署｜165 全民防騙網</a></td><td>辨識可疑訊息並比較帳號保護措施</td></tr>
+<tr><th scope="row">照片分享與個資</th><td><strong>這張照片可以發給誰？</strong>讓玩家替班級活動照片選擇分享對象，先檢查姓名、位置和入鏡者意願。也可以參考 Google Interland 的謹慎分享、辨識真假、帳號安全和友善互動，挑一種能力設計自己的情境。</td><td>了解分享對象、個資及同意之間的關係</td></tr>
+<tr><th scope="row">個人資料隱私</th><td>免費 App 的代價。比較虛構 App 的功能與存取權限，再決定保留哪些功能。</td><td>辨識便利性與個資保護的取捨。</td></tr>
+</tbody></table></div></details>
+<details class="topic-category" name="issue-category"><summary>媒體識讀、假訊息與網路互動</summary><div class="table-wrap" tabindex="0" role="region" aria-label="議題、遊戲構想、希望傳達的理念"><table class="topic-table"><thead><tr><th scope="col">議題</th><th scope="col">遊戲構想</th><th scope="col">希望傳達的理念</th></tr></thead><tbody>
+<tr><th scope="row">假訊息與影像脈絡</th><td><strong>這張照片真的拍於今天嗎？</strong>扮演編輯，比對貼文、照片時間、原始來源和查證資料。結算時說明哪些內容有證據，哪些需要繼續查，並練習寫出修正訊息。</td><td>練習追溯來源並區分已查證與待查證</td></tr>
+<tr><th scope="row">媒體標題與框架</th><td><strong>同一件事，為什麼有三種標題？</strong>讓玩家比對標題、內文與原始資料，看看取景、數字分母和選用的引言如何改變讀者的印象。</td><td>觀察編排和呈現如何改變讀者印象</td></tr>
+<tr><th scope="row">數位溝通與郵件禮儀</th><td><strong>這封信可以直接寄出去嗎？</strong>玩家當班級小編，檢查收件人、語氣、附件和個資。透過不同寄送選擇，看見誰會收到原本只打算給一個人看的資料。</td><td>了解誤寄與公開個資的後果</td></tr>
+<tr><th scope="row">跨國新聞的轉述</th><td><strong>一則消息，轉傳後改變了什麼？</strong>《國家報》引述受訪者，報導阿富汗北部巴爾赫省女性姓名在官方文件中受到限制。試著做一個編輯台遊戲：玩家比對原文和轉述，替一段虛構的轉述補上地點、消息來源和證據範圍，再讓讀者看見轉傳前後的差異。
+                                <br><a href="https://english.elpais.com/international/2026-11-23/afghan-women-stripped-of-their-names-are-called-granny-or-goat.html" target="_blank" rel="noopener noreferrer">El País｜巴爾赫省採訪報導</a></td><td>比較原報導和轉述的證據範圍</td></tr>
+</tbody></table></div></details>
+<details class="topic-category" name="issue-category"><summary>AI、數位身分與著作權</summary><div class="table-wrap" tabindex="0" role="region" aria-label="議題、遊戲構想、希望傳達的理念"><table class="topic-table"><thead><tr><th scope="col">議題</th><th scope="col">遊戲構想</th><th scope="col">希望傳達的理念</th></tr></thead><tbody>
+<tr><th scope="row">虛擬分身與肖像</th><td><strong>虛擬的我還是我嗎？</strong>從濾鏡、虛擬分身或 AI 換臉出發，讓玩家替虛構角色設定哪些內容可以公開、誰可以使用自己的肖像，並判斷何時需要標示合成。</td><td>思考同意、身分與合成標示</td></tr>
+<tr><th scope="row">推薦演算法與同溫層</th><td><strong>是我在用科技，還是科技在影響我？</strong>玩家操作一個模擬動態牆，在看完、略過、追蹤或關閉推薦之間做選擇，觀察後續看到的內容種類如何改變。</td><td>觀察互動選擇如何影響資訊接觸</td></tr>
+<tr><th scope="row">生成式 AI 與偏誤</th><td><strong>AI 給了答案，然後呢？</strong>給玩家幾個有出處、缺出處或可能有偏誤的 AI 回覆，讓玩家選擇核對資料、補充其他觀點，並決定如何交代自己用了哪些 AI 協助。</td><td>練習核實內容與揭露使用方式</td></tr>
+<tr><th scope="row">智慧財產權</th><td><strong>我可以拿別人的東西來用嗎？</strong>讓玩家為遊戲挑選圖像、音樂和文字。翻看授權卡後，決定可否公開、是否可以改作，以及怎麼標示作者與來源。
+                                <br><a href="https://www.tipo.gov.tw/tw/copyright/774-5053.html" target="_blank" rel="noopener noreferrer">智慧財產局｜網路圖庫授權</a></td><td>比較素材授權及公開、改作條件</td></tr>
+<tr><th scope="row">手機使用</th><td>只剩下 24 小時。為虛構角色分配線上與離線活動，觀察通知設定與作息如何變化。</td><td>思考數位使用與生活的平衡。</td></tr>
+</tbody></table></div></details>
+<details class="topic-category" name="issue-category"><summary>數位性暴力、霸凌與求助</summary><div class="table-wrap" tabindex="0" role="region" aria-label="議題、遊戲構想、希望傳達的理念"><table class="topic-table"><thead><tr><th scope="col">議題</th><th scope="col">遊戲構想</th><th scope="col">希望傳達的理念</th></tr></thead><tbody>
+<tr><th scope="row">數位性暴力</th><td><strong>群組裡有人傳來私密影像</strong>以「創意私房」相關兒少性剝削案件切入。用虛構對話呈現一則群組訊息，讓玩家練習停止轉傳、避免下載、支持當事人，並找可信任的大人或性影像處理中心協助。遊戲只用文字描述和示意圖，不放真實影像或可辨認的個資。
+                                <br><a href="https://www.tpc.moj.gov.tw/292885/976681/661783/1312301/post" target="_blank" rel="noopener noreferrer">臺北地檢署｜案件與防制說明</a> · <a href="https://siarc.mohw.gov.tw/" target="_blank" rel="noopener noreferrer">衛福部性影像處理中心｜諮詢與申訴</a></td><td>練習停止轉傳、支持當事人與求助</td></tr>
+<tr><th scope="row">網路與校園霸凌</th><td><strong>只是玩笑嗎？旁觀者能做什麼？</strong>設計排擠、公開嘲笑或群組圍攻的場景。讓玩家從旁觀同學的角度選擇停止附和、私下關心或向師長求助，再看看被針對的人有沒有獲得支持。
+                                <br><a href="https://bully.moe.edu.tw/index" target="_blank" rel="noopener noreferrer">教育部｜防制校園霸凌專區</a></td><td>理解旁觀行為與支持管道</td></tr>
+<tr><th scope="row">防制霸凌制度</th><td><strong>防制霸凌｜班上的求助管道真的找得到嗎？</strong>玩家扮演班級支持小組，檢查虛構校園的求助流程，再試著改善求助資訊、陪同方式或隱私安排。讓不同角色走一遍，看看誰仍然不敢開口、哪一步還卡住。
+                                <br><a href="https://bully.moe.edu.tw/index" target="_blank" rel="noopener noreferrer">教育部｜防制校園霸凌專區</a></td><td>找出阻礙求助的環節</td></tr>
+</tbody></table></div></details>
+<details class="topic-category" name="issue-category"><summary>法治教育｜反詐騙與網路發言</summary><div class="table-wrap" tabindex="0" role="region" aria-label="議題、遊戲構想、希望傳達的理念"><table class="topic-table"><thead><tr><th scope="col">議題</th><th scope="col">遊戲構想</th><th scope="col">希望傳達的理念</th></tr></thead><tbody>
+<tr><th scope="row">帳戶與代收款詐騙</th><td><strong>借一下帳戶，真的只是幫忙嗎？</strong>讓玩家遇到虛構的徵才或代收款邀請，找出對方要求交出帳戶或代收陌生款項的地方，練習先停下、保護帳戶、向可信任的大人或 165 查證。
+                                <br><a href="https://165.npa.gov.tw/" target="_blank" rel="noopener noreferrer">警政署｜165 全民防騙網</a></td><td>理解查證及保護金融帳戶的重要性</td></tr>
+<tr><th scope="row">社群平台發言</th><td><strong>這句留言，怎麼改才能說清楚？</strong>比較批評一項校園措施、散布未核實的指控和公開他人私事等虛構留言。玩家改寫留言並說明取捨，討論發言脈絡、證據、隱私與名譽。
+                                <br><a href="https://www.judicial.gov.tw/tw/cp-1887-1078451-c575c-1.html" target="_blank" rel="noopener noreferrer">憲法法庭｜公然侮辱案判決摘要</a></td><td>思考表達意見時的證據、脈絡與隱私</td></tr>
+</tbody></table></div></details>
+<details class="topic-category" name="issue-category"><summary>臺灣瀕危生物與生態保育</summary><div class="table-wrap" tabindex="0" role="region" aria-label="議題、遊戲構想、希望傳達的理念"><table class="topic-table"><thead><tr><th scope="col">議題</th><th scope="col">遊戲構想</th><th scope="col">希望傳達的理念</th></tr></thead><tbody>
+<tr><th scope="row">石虎與道路</th><td><strong>臺灣瀕危生物｜石虎怎麼從這片棲地到另一片？</strong>在虛構地圖上標出道路、農地和棲地。玩家可以在有限預算下保留棲地、連接綠帶或規劃動物通道，再比較不同方案下，哪些路線仍要穿越道路。
+                                <br><a href="https://www.forest.gov.tw/0008043" target="_blank" rel="noopener noreferrer">林業及自然保育署｜石虎</a></td><td>理解棲地破碎化與生態廊道</td></tr>
+<tr><th scope="row">動物照護與棲地</th><td><strong>想幫動物，牠需要的是什麼？</strong>從「放生？殺生」與「流浪的牠也值得被愛」的題名出發。玩家比較求助救傷單位、支持收容或認養等做法，觀察不同情境下對動物和棲地的影響。</td><td>依情境比較救傷、收容與支持方式</td></tr>
+<tr><th scope="row">外來入侵種</th><td>生態系守護者。用抽象族群卡觀察棲地變動，並比較預防與復育選項。</td><td>理解外來入侵種與生態平衡的關係。</td></tr>
+<tr><th scope="row">蜜蜂與授粉</th><td>蜜蜂的覓食之旅。用花期、棲地與移動距離設計路線。</td><td>連結生物多樣性與糧食生產。</td></tr>
+<tr><th scope="row">珊瑚白化</th><td>珊瑚礁觀察站。比對虛構海況資料、標出需要持續觀察的地點。</td><td>理解海水溫度與珊瑚礁生態的關聯。</td></tr>
+<tr><th scope="row">校園流浪動物</th><td>動物友善校園。讓玩家比較聯繫救援、認養資訊及校園照護方案。</td><td>理解照護責任與不同使用者需求。</td></tr>
+</tbody></table></div></details>
+<details class="topic-category" name="issue-category"><summary>氣候、消費與資源循環</summary><div class="table-wrap" tabindex="0" role="region" aria-label="議題、遊戲構想、希望傳達的理念"><table class="topic-table"><thead><tr><th scope="col">議題</th><th scope="col">遊戲構想</th><th scope="col">希望傳達的理念</th></tr></thead><tbody>
+<tr><th scope="row">海平面上升</th><td><strong>當海水靠近家門</strong>選一個小島社區，查查海平面上升會如何影響當地生活。遊戲可讓玩家用有限的預算安排防洪、公共設施遷移或供水改善，看看保護了哪些地方，又有哪些居民需要更多支援。
+                                <br><a href="https://www.ipcc.ch/report/ar6/wg2/chapter/chapter-15/" target="_blank" rel="noopener noreferrer">IPCC｜小島的氣候風險與調適</a></td><td>比較氣候調適方案與資源分配</td></tr>
+<tr><th scope="row">快時尚</th><td><strong>快時尚｜一件便宜衣服的下一站</strong>從買衣服、穿衣服到衣物去向，讓玩家在預算內選擇買新、買二手、修補或交換。結算時比較花費、穿著次數和最後留下多少衣物，再回頭看品牌設計、維修和回收管道如何影響玩家的選擇。
+                                <br><a href="https://www.unep.org/en/news-and-stories/story/putting-brakes-fast-fashion" target="_blank" rel="noopener noreferrer">聯合國環境規劃署｜快時尚與紡織產業</a></td><td>追蹤一件衣服的去向，連結消費、勞動與環境議題</td></tr>
+<tr><th scope="row">電子垃圾</th><td><strong>舊手機去哪了？</strong>從一支換下來的手機出發，讓玩家選擇維修、轉贈或送到回收點，再追蹤手機和材料的下一站。想一想：在不同地方，什麼條件會讓同一種選擇變得容易或困難？
+                                <br><a href="https://www.itu.int/pub/D-GEN-E_WASTE.01-2024" target="_blank" rel="noopener noreferrer">ITU 與 UNITAR｜全球電子廢棄物報告</a></td><td>了解電子產品生命週期及回收條件</td></tr>
+<tr><th scope="row">水庫淤泥再利用</th><td><strong>水庫挖出來的泥，可以去哪裡？</strong>石門水庫的淤泥被做成了「泥續球」，一種用 3D 陶瓷列印製作的植栽基座。玩家可以扮演水庫管理員，在有限的運輸、加工量與預算下安排清出的淤泥，看看有多少能再利用、還剩多少待處理。
+                                <br><a href="https://www.lhu.edu.tw/p/406-1000-40326%2Cr32.php?Lang=zh-tw" target="_blank" rel="noopener noreferrer">龍華科大｜泥續球的設計</a></td><td>理解資源再利用的條件與規模限制</td></tr>
+<tr><th scope="row">食物浪費</th><td><strong>今天的午餐剩多少？</strong>從備餐份量和剩食量出發，想想怎麼讓大家吃飽，又能減少浪費。</td><td>比較需求、備餐和剩食</td></tr>
+<tr><th scope="row">餐點碳足跡</th><td><strong>一份午餐的碳足跡</strong>從「看不見的碳足跡」發想。讓玩家在食材、運輸、預算和剩食之間取捨，再對照有來源的估算和遊戲假設。</td><td>理解排放估算的來源與假設</td></tr>
+<tr><th scope="row">園遊會永續</th><td><strong>永續教育｜園遊會怎麼辦才少浪費？</strong>讓玩家用有限預算決定餐具、備餐量與回收點。結算時比較垃圾量、剩食、攤位工作量和參與方便程度，再選一項措施帶回校園試行。</td><td>比較減廢措施的環境效果與執行負擔</td></tr>
+<tr><th scope="row">海洋塑膠垃圾</th><td>拯救海洋計畫。用有限預算選擇淨灘、減塑或設置攔截設備，對照每一輪的垃圾量。</td><td>比較現有垃圾的清理和源頭減量。</td></tr>
+<tr><th scope="row">水資源分配</th><td>水庫管理員。分配虛構地區的民生、產業與農業用水。</td><td>理解限量資源與不同用水需求的取捨。</td></tr>
+<tr><th scope="row">海岸侵蝕</th><td>保衛海岸線。在虛構海岸地圖比較不同土地利用與保護方案。</td><td>理解人類活動與地形變化的關係。</td></tr>
+<tr><th scope="row">糧食運輸</th><td>一顆水果的旅行。追蹤產地、運送方式和儲存環節，比較時間、損耗與排放。</td><td>看懂食物供應鏈的影響。</td></tr>
+<tr><th scope="row">氣候變遷</th><td>未來城市生存計畫。讓玩家安排遮蔭、排水和公用設施，以不同天候回合檢查調適方案。</td><td>理解調適與資源規劃。</td></tr>
+<tr><th scope="row">空氣污染</th><td>今天可以出門嗎？比較官方空品資訊和虛構校園活動通知，替角色安排活動時間和場地。</td><td>練習讀懂空品資訊。<br><a href="https://airtw.moenv.gov.tw/" target="_blank" rel="noopener noreferrer">環境部｜空氣品質監測網 ↗</a></td></tr>
+<tr><th scope="row">能源選擇</th><td>一座城市的用電挑戰。用標明假設的數值比較不同供電組合，顯示成本、供電和環境指標。</td><td>理解能源決策的多項取捨。</td></tr>
+<tr><th scope="row">水果與植物生長</th><td>小小農場管理員。調整光照、水分與溫度，對照不同條件下的模擬結果。</td><td>練習控制變因並解釋植物生長的差異。</td></tr>
+<tr><th scope="row">家庭食物保存</th><td>冰箱管理員。排序食材使用順序，安排有限冰箱空間並處理預估需求落差。</td><td>看見保存期限與消費習慣如何影響浪費。</td></tr>
+<tr><th scope="row">校園垃圾</th><td>班級垃圾減量挑戰。從常見一次性用品選一項，設計可重複使用的替代做法。</td><td>比較減量效果與執行難度。</td></tr>
+<tr><th scope="row">光害</th><td>找回消失的星空。調整照明的位置、方向和時段，觀察不同場所的需要。</td><td>理解夜間照明與自然環境的取捨。</td></tr>
+</tbody></table></div></details>
+<details class="topic-category" name="issue-category"><summary>防災教育與森林火災</summary><div class="table-wrap" tabindex="0" role="region" aria-label="議題、遊戲構想、希望傳達的理念"><table class="topic-table"><thead><tr><th scope="col">議題</th><th scope="col">遊戲構想</th><th scope="col">希望傳達的理念</th></tr></thead><tbody>
+<tr><th scope="row">森林火災防災</th><td><strong>森林大火｜山林管理員的防火準備</strong>在虛構地圖上安排巡查、風險告示和遊客提醒，接著抽到天候和遊客量情境卡。回合結束後找出哪些區域缺少防火資訊，以及在哪裡能更早提醒遊客。
+                                <br><a href="https://www.forest.gov.tw/forestplant/news/0079530" target="_blank" rel="noopener noreferrer">林業保育署｜森林防火與風險警示</a></td><td>從預警、巡查與告示理解事前準備</td></tr>
+<tr><th scope="row">地震與家庭聯繫</th><td><strong>防災教育｜地震後，怎麼和家人會合？</strong>參考家庭防災手冊，讓玩家替虛構家庭事先約定會合點、聯絡方式和需要協助的家人。抽到停電或通訊不便的情境後，比較原先的計畫有哪些地方需要備案。
+                                <br><a href="https://www.tfdp.com.tw/cht/index.php?article_id=890&amp;code=list&amp;flag=detail&amp;ids=132" target="_blank" rel="noopener noreferrer">消防署｜家庭防災手冊</a></td><td>比較家庭防災計畫及備案</td></tr>
+<tr><th scope="row">古蹟火災</th><td>古蹟守護者。分配修繕、安全設備和訓練經費，觀察多輪後的保存狀況。</td><td>古蹟保護需要平時持續投入。</td></tr>
+<tr><th scope="row">大型活動公共安全</th><td>以八仙塵爆為查證案例。玩家在虛構場地以安全規劃師身分查找風險、改善通知、動線和照護準備。</td><td>理解事前風險辨識與活動主辦責任。</td></tr>
+<tr><th scope="row">大型活動人潮</th><td>音樂祭安全規劃師。安排出入口、指標和引導人員，觀察不同人流情境。</td><td>理解公共空間設計與人群安全。</td></tr>
+<tr><th scope="row">地震防災物資</th><td>我的防災背包。參考家庭防災手冊，在有限空間內依不同家人的需求挑選物資。</td><td>理解日常防災準備。</td></tr>
+<tr><th scope="row">山難救援與登山安全</th><td>安全登山計畫。比較虛構路線、天候、裝備與行程回報，練習辨認何時調整計畫。</td><td>理解行前準備與風險判斷。</td></tr>
+<tr><th scope="row">都市淹水</th><td>暴雨來臨前。配置透水鋪面、排水與公共資訊，查看虛構街區如何回應不同雨勢。</td><td>連結都市發展與環境風險。</td></tr>
+</tbody></table></div></details>
+<details class="topic-category" name="issue-category"><summary>歷史、地方記憶與飲食文化</summary><div class="table-wrap" tabindex="0" role="region" aria-label="議題、遊戲構想、希望傳達的理念"><table class="topic-table"><thead><tr><th scope="col">議題</th><th scope="col">遊戲構想</th><th scope="col">希望傳達的理念</th></tr></thead><tbody>
+<tr><th scope="row">愛爾蘭大饑荒</th><td><strong>家裡一切都好。</strong>從愛爾蘭大饑荒出發，想想糧食不足時，一家人會在什麼條件下決定留下或離開。</td><td>理解災荒下遷留選擇所受的限制</td></tr>
+<tr><th scope="row">老街與地方發展</th><td><strong>消失的老街店家</strong>街區改變時，老店、居民和新開店家各想留下什麼？</td><td>比較文化保存和地方經濟需求</td></tr>
+<tr><th scope="row">臺灣台語與傳承</th><td><strong>台灣人攏知影</strong>用臺灣台語完成市場買菜或問路任務，看看不同情境會用到哪些詞。</td><td>看見語言在生活中的用途</td></tr>
+<tr><th scope="row">臺灣夜市飲食</th><td><strong>夜市牛排</strong>從一份夜市牛排認識臺灣夜市的飲食文化。攤主怎麼在餐點價格、食材和備餐速度之間取捨？</td><td>理解地方飲食與經營的取捨</td></tr>
+<tr><th scope="row">街區飲食記憶</th><td><strong>留下一道巷口的味道</strong>從「巷口的古早味」發想。設計一段街區探索，讓玩家選擇訪談誰、記錄哪一段記憶，以及如何取得公開故事的同意。</td><td>練習以同意為前提記錄地方故事</td></tr>
+<tr><th scope="row">大航海時代的臺灣</th><td>港口貿易商。以史料為基礎設計商品與航線卡，再比較港口在區域貿易的角色。</td><td>理解臺灣與世界貿易的連結。</td></tr>
+<tr><th scope="row">清代移民與聚落</th><td>建立一座新村落。用有來源的地圖觀察水源、地形和交通，選擇聚落位置。</td><td>理解地理如何影響移民生活。</td></tr>
+<tr><th scope="row">臺灣原住民族文化</th><td>部落文化探索地圖。以特定族群或部落公開資料為基礎，安排玩家認識地方知識。</td><td>認識文化的多樣性與在地脈絡。</td></tr>
+<tr><th scope="row">日治時期的鐵路建設</th><td>鐵路規劃師。用歷史地圖對照路線、產業與聚落變遷。</td><td>理解交通建設與社會變遷。</td></tr>
+<tr><th scope="row">眷村文化</th><td>老物件的記憶。把照片、文物與口述故事線索逐步配對。</td><td>保存不同世代的生活記憶。</td></tr>
+<tr><th scope="row">家鄉特色</th><td>家鄉探險隊。根據地方資料設計景點任務與故事線索。</td><td>練習有來源的地方介紹與推廣。</td></tr>
+<tr><th scope="row">語言流失</th><td>語言記憶拼圖。以公開且可使用的語言素材設計生活情境配對。</td><td>認識語言多樣性與文化傳承。</td></tr>
+<tr><th scope="row">茶葉、糖業與樟腦</th><td>臺灣產業經營模擬。選一項產業，查史料並設計產地、運輸和資源取捨。</td><td>理解歷史產業和環境的關係。</td></tr>
+<tr><th scope="row">傳統節慶</th><td>節慶準備大作戰。從一個地方的節慶挑選道具、安排流程並查找其用途。</td><td>認識節慶背後的文化意義。</td></tr>
+<tr><th scope="row">考古與文物保存</th><td>小小考古學家。依地層、位置及文物標籤拼湊線索。</td><td>理解文物與出土脈絡如何保留歷史資訊。</td></tr>
+<tr><th scope="row">校園歷史</th><td>北一女校園解謎。用可公開的校史資料、校園建物與老照片組成線索。</td><td>認識校園文化及歷史記憶。</td></tr>
+<tr><th scope="row">人口遷移</th><td>我該搬去哪裡？從工作、住宅、親友和交通等條件替虛構角色排行。</td><td>辨識人口移動的推力與拉力。</td></tr>
+</tbody></table></div></details>
+<details class="topic-category" name="issue-category"><summary>手搖飲｜商機、產地與經濟</summary><p>第一節的遊戲裡，你忙著接住珍珠。這次換個角色：如果你是店長、採購員或顧客，會怎麼看同一杯飲料？</p><div class="table-wrap" tabindex="0" role="region" aria-label="議題、遊戲構想、希望傳達的理念"><table class="topic-table"><thead><tr><th scope="col">議題</th><th scope="col">遊戲構想</th><th scope="col">希望傳達的理念</th></tr></thead><tbody>
+<tr><th scope="row">手搖飲商機</th><td><strong>商機｜下一家店開在哪裡？</strong>給玩家同一筆開店預算，從學校附近、辦公商圈或夜市選一處。比較不同地點的租金、人潮和競爭店家，再決定主打品項與價格。結算時看看哪個地點有客人、哪個地點能打平成本。
+                                <br><a href="https://www.moea.gov.tw/MNS/populace/news/News.aspx?kind=1&amp;menu_id=40&amp;news_id=121278" target="_blank" rel="noopener noreferrer">經濟部統計處｜飲料店家數與營收</a></td><td>比較人潮、租金及競爭對開店的影響</td></tr>
+<tr><th scope="row">手搖飲原料產地</th><td><strong>產地｜一杯珍奶從哪裡來？</strong>先選茶葉、牛奶或珍珠的原料查來源，再做成採購遊戲。讓玩家在價格、風味與供貨穩定度之間取捨，看看換供應商時，菜單和成本會怎麼變。
+                                <br><a href="https://www.tbrs.gov.tw/ws.php?id=4804" target="_blank" rel="noopener noreferrer">農業部茶及飲料作物改良場｜中南部茶區特色</a></td><td>追蹤原料供應並理解採購取捨</td></tr>
+<tr><th scope="row">手搖飲營運經濟</th><td><strong>經濟｜一杯賣 60 元，真的賺 60 元嗎？</strong>用虛構帳本把營收、原料、杯材、人事、租金和平台費用拆開。讓玩家選擇調價、促銷或調整備料量，再比較銷量、利潤與剩料如何變動。試著解釋為什麼賣得更多，最後可能賺得更少。</td><td>區分營收、成本、利潤與剩料</td></tr>
+</tbody></table></div></details>
+<details class="topic-category" name="issue-category"><summary>金融教育與日常消費</summary><div class="table-wrap" tabindex="0" role="region" aria-label="議題、遊戲構想、希望傳達的理念"><table class="topic-table"><thead><tr><th scope="col">議題</th><th scope="col">遊戲構想</th><th scope="col">希望傳達的理念</th></tr></thead><tbody>
+<tr><th scope="row">個人預算</th><td><strong>零用錢怎麼撐到月底？</strong>用虛構的一個月預算，讓玩家在交通、餐費、娛樂和預備金之間分配資源。加入一次臨時支出，看看月初留下的彈性會怎麼影響後續選擇。</td><td>觀察固定支出及預備金如何影響選擇</td></tr>
+<tr><th scope="row">分期與訂閱</th><td><strong>每月只要一點點，真的比較便宜嗎？</strong>給玩家虛構的單次購買、分期和訂閱方案卡，計算同一段期間的總支出，查看費用項目與退訂條件，再比較哪個方案符合角色的需求。</td><td>在相同期間比較總支出與契約條件</td></tr>
+<tr><th scope="row">薪資與生活成本</th><td>一個月的生存挑戰。以虛構收入分配房租、交通、食物與臨時支出。</td><td>觀察不同收入和基本生活成本如何左右選擇。</td></tr>
+</tbody></table></div></details></details>
+</section>
+<section id="demos">
+<h2>2-4｜從遊戲找議題，從議題想玩法</h2>
+<div class="grid"><article class="card">
+<h3>Google Interland</h3>
+<p class="muted">從遊戲到議題 · 回想上課玩過的關卡</p>
+<p>挑一座你記得的島，回想玩家要做什麼，以及遊戲怎麼回應你的選擇。以分享關卡為例，玩家要判斷哪些人適合收到這則訊息。從這個操作，你看得出它想提醒玩家注意什麼嗎？</p>
+<p><strong>討論</strong>　如果拿掉關卡名稱，只看玩家的操作和遊戲回饋，你會猜它在談哪個議題？哪個設計讓你這樣想？</p>
+
+</article><article class="card"><h3>如果這座古蹟消失了</h3><p class="muted">文化資產保存 · 經營與資源管理</p><p>用固定預算在修繕、更新安全設備、訓練與觀光之間做決定。每輪顯示保存、安全和營運結果，讓玩家看到平日投入的效果。</p></article><article class="card"><h3>消失中的老街記憶</h3><p class="muted">地方文化與歷史 · 探索與解謎</p><p>從家族舊相簿、老店招牌及商品線索在地圖上配對地點，逐步拼出街道上不同世代的故事。</p></article></div>
+</section>
+<section id="mechanics">
+<h2>2-5｜遊戲機制靈感庫</h2>
+<details class="card"><summary>展開玩法對照</summary><div class="table-wrap" tabindex="0" role="region" aria-label="遊戲類型、玩家主要做什麼？、適合呈現的議題"><table class=""><thead><tr><th scope="col">遊戲類型</th><th scope="col">玩家主要做什麼？</th><th scope="col">適合呈現的議題</th></tr></thead><tbody>
+<tr><th scope="row">接接樂</th><td>蒐集、篩選、閃避</td><td>垃圾分類、資訊辨識</td></tr>
+<tr><th scope="row">迷宮</th><td>尋路、克服障礙</td><td>無障礙環境、棲地破碎化</td></tr>
+<tr><th scope="row">經營</th><td>管理資源、分配預算</td><td>文化保存、能源、水資源</td></tr>
+<tr><th scope="row">文字冒險</th><td>閱讀情境、做選擇</td><td>人權、網路霸凌、社會處境</td></tr>
+<tr><th scope="row">解謎</th><td>蒐集線索、推理</td><td>歷史、文化、詐騙、假訊息</td></tr>
+<tr><th scope="row">模擬</th><td>改變條件、觀察結果</td><td>交通、環境、生態</td></tr>
+<tr><th scope="row">塔防</th><td>配置資源、避免危機</td><td>防災、生態保護</td></tr>
+<tr><th scope="row">卡牌</th><td>組合策略、回應事件</td><td>公共政策、環境永續</td></tr>
+<tr><th scope="row">拼圖</th><td>重組資訊、還原內容</td><td>文物、歷史地圖、地方文化</td></tr>
+<tr><th scope="row">時間管理</th><td>安排任務與優先順序</td><td>睡眠、照護、生活壓力</td></tr>
+</tbody></table></div></details>
+</section>
+<section id="proposal">
+<h2>2-6｜我們想讓誰認識這個議題？</h2>
+<p>建議 1～3 人一組。首完成企劃與畫面草圖，提早完成的小組可以開始做原型。</p><p>先把玩法和一句邀玩文案講給隔壁組聽，再問她們會不會點開，以及她們從玩法聽出了什麼議題。</p><p class="muted">未來老師想規劃一個讓目標玩家接觸作品的方式，例如校慶展出、跨科合作、實地走訪等等。</p><div class="card"><label for="proposal-text">Game for Change 遊戲創作企劃書</label>
+<textarea id="proposal-text" class="text-template" readonly>Game for Change｜遊戲創作企劃書
+班級：
+組員：
+暫定作品名稱：
+
+Part 1｜我們在意的事情
+Q1. 我們選擇的議題是什麼？
+Q2. 為什麼選這個議題？從生活、課堂、新聞或想推廣的事物說起。
+Q3. 我們查到了什麼？列出至少兩項可查證的事實或概念，附上至少兩個可信來源，並寫清楚每筆資料支持什麼。
+Q4. 我們希望誰來玩？這群人平常會在哪裡接觸這個作品？
+Q5. 希望玩家知道、感受到或願意做什麼？寫一句邀玩文案。
+
+Part 2｜我們想做的遊戲
+Q6. 遊戲類型是什麼？
+Q7. 玩家扮演誰？
+Q8. 玩家會做哪些操作或選擇？不同選擇會得到什麼回饋？
+Q9. 遊戲何時結束？成功或失敗的條件是什麼？
+Q10. 哪一條遊戲規則最能呈現議題？遊戲結算或獨立說明頁會提供什麼資料？
+
+Part 3｜準備開始創作
+畫一張草圖，標出操作區、資訊顯示與玩家目標。
+小組分工：
+一定要完成的功能：
+有時間想加的功能：
+</textarea>
+<div class="actions"><button type="button" data-copy="proposal-text">複製企劃書</button><span class="copy-status" role="status"></span></div></div><h3>另做一頁議題說明網站</h3><p>放入議題背景、選題原因、兩筆可查證資料，以及遊戲怎麼把議題放進規則。從遊戲結算連到說明頁，也從說明頁連回遊戲，讓玩家能繼續查資料或把作品分享出去。</p><div class="card"><summary>TO DO</summary><div class="table-wrap" tabindex="0" role="region" aria-label="時間、活動"><table class=""><thead><tr><th scope="col">no</th><th scope="col">活動</th></tr></thead><tbody>
+<tr><th scope="row">1</th><td>觀察遊戲</td></tr>
+<tr><th scope="row">2</th><td>瀏覽選題靈感</td></tr>
+<tr><th scope="row">3</th><td>聚焦議題、找資料並查證</td></tr>
+<tr><th scope="row">4</th><td>設計規則、畫草圖、完成企劃</td></tr>
+<tr><th scope="row">5</th><td>同學互讀邀玩文案</td></tr>
+</tbody></table></div></div>
+<!-- <p><a class="btn" href="./level03.html">前往第三節｜製作與測試</a></p> -->
+</section>
+
+</main>
+<footer>TFG · 資訊科技專題 · LEVEL 02　<a href="#topics">議題靈感</a> <a href="#proposal">分組企劃</a></footer>
+<script>
+document.querySelectorAll('[data-copy]').forEach(button => {
+    button.addEventListener('click', async () => {
+        const field = document.getElementById(button.dataset.copy);
+        const status = button.parentElement.querySelector('.copy-status');
+        try {
+            await navigator.clipboard.writeText(field.value);
+            status.textContent = '已複製';
+        } catch {
+            field.focus();
+            field.select();
+            status.textContent = document.execCommand('copy') ? '已複製' : '文字已選取，請用鍵盤或長按複製。';
+        }
+    });
+});
+</script>
+</body>
+</html>
