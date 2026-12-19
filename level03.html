@@ -190,10 +190,10 @@
 <section id="level-03">
 <div class="eyebrow">LEVEL 03 / MAKE IT PLAYABLE</div>
 <h1>讓想法成為<br><span style="color:var(--lime)">可以被體驗的遊戲</span></h1>
-<p>帶著第二節的企劃進入製作。你們決定要傳達什麼、玩家如何操作，再請 AI 協助把規則做成網頁。今天先跑通一輪，接著測試規則和玩家實際理解到的議題。</p>
+<p>帶著第二節的企劃進入製作。你決定要傳達什麼、玩家如何操作，再請 AI 協助把規則做成網頁。今天先跑通一輪，接著測試規則和玩家實際理解到的議題。</p>
 <p class="actions"><a class="btn" href="#builder">填寫 Prompt</a><a class="btn outline" href="#testing">看測試表</a></p>
 </section><section id="prompt">
-<h2>3-1｜如何告訴 AI 我們想做什麼？</h2>
+<h2>3-1｜如何告訴 AI 我想做什麼？</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="欄位、要說清楚的事"><table class=""><thead><tr><th scope="col">欄位</th><th scope="col">要說清楚的事</th></tr></thead><tbody>
 <tr><th scope="row">Why｜創作目的</th><td>為什麼要做這個遊戲？</td></tr>
 <tr><th scope="row">Who｜目標玩家</th><td>希望誰來玩？</td></tr>
@@ -205,8 +205,8 @@
 </section>
 <section id="builder">
 <h2>3-2｜遊戲 Prompt 產生器</h2>
-<p>把企劃填進欄位，預覽會即時更新。複製後可以貼到支援程式協作的 AI 工具，先做第一版。</p><div class="card"><div id="prompt-fields" class="form-grid"><div><label for="game-name">遊戲名稱</label><input id="game-name" type="text" placeholder="我只想準時到內湖上班！"></div><div><label for="game-topic">關注議題</label><input id="game-topic" type="text" placeholder="都市交通壅塞"></div><div><label for="game-why">創作理念</label><textarea id="game-why" placeholder="我們希望讓更多人理解……"></textarea></div><div><label for="game-audience">目標玩家</label><input id="game-audience" type="text" placeholder="高中生、一般通勤族"></div><div><label for="game-role">玩家角色</label><input id="game-role" type="text" placeholder="每天需要通勤的上班族"></div><div><label for="game-rules">遊戲操作與規則</label><textarea id="game-rules" placeholder="玩家可以選擇……不同選擇會造成……"></textarea></div><div><label for="game-end">遊戲結束條件</label><input id="game-end" type="text" placeholder="完成五天的通勤任務"></div><div><label for="game-style">視覺風格</label><input id="game-style" type="text" placeholder="復古像素風、繁體中文"></div><div><label for="game-facts">已查證的議題知識與來源</label><textarea id="game-facts" placeholder="寫下查證過的概念、來源和資料支持的範圍"></textarea></div><div><label for="game-impact">希望帶給玩家的影響</label><textarea id="game-impact" placeholder="希望玩家玩完後……"></textarea></div></div><label for="generated-prompt">產生的 Prompt</label>
-<textarea id="generated-prompt" class="text-template" readonly>你是一位網頁遊戲開發工程師。請協助我們製作一款具有教育或社會意義的原創網頁遊戲。
+<p>把企劃填進欄位，預覽會即時更新。複製後可以貼到支援程式協作的 AI 工具，先做第一版。</p><div class="card"><div id="prompt-fields" class="form-grid"><div><label for="game-name">遊戲名稱</label><input id="game-name" type="text" placeholder="我只想準時到內湖上班！"></div><div><label for="game-topic">關注議題</label><input id="game-topic" type="text" placeholder="都市交通壅塞"></div><div><label for="game-why">創作理念</label><textarea id="game-why" placeholder="我希望讓更多人理解……"></textarea></div><div><label for="game-audience">目標玩家</label><input id="game-audience" type="text" placeholder="高中生、一般通勤族"></div><div><label for="game-role">玩家角色</label><input id="game-role" type="text" placeholder="每天需要通勤的上班族"></div><div><label for="game-rules">遊戲操作與規則</label><textarea id="game-rules" placeholder="玩家可以選擇……不同選擇會造成……"></textarea></div><div><label for="game-end">遊戲結束條件</label><input id="game-end" type="text" placeholder="完成五天的通勤任務"></div><div><label for="game-style">視覺風格</label><input id="game-style" type="text" placeholder="復古像素風、繁體中文"></div><div><label for="game-facts">已查證的議題知識與來源</label><textarea id="game-facts" placeholder="寫下查證過的概念、來源和資料支持的範圍"></textarea></div><div><label for="game-impact">希望帶給玩家的影響</label><textarea id="game-impact" placeholder="希望玩家玩完後……"></textarea></div></div><label for="generated-prompt">產生的 Prompt</label>
+<textarea id="generated-prompt" class="text-template" readonly>你是一位網頁遊戲開發工程師。請協助我製作一款具有教育或社會意義的原創網頁遊戲。
 
 遊戲名稱：（待填寫）
 關注議題：（待填寫）
@@ -241,18 +241,18 @@
 <tr><th scope="row">重啟</th><td>計時、分數和事件有沒有正確重置？</td></tr>
 <tr><th scope="row">資料查證</th><td>事實和來源是否正確？模擬數值是否清楚標示？</td></tr>
 <tr><th scope="row">理念</th><td>請同學直接試玩，再問她從玩法看懂了什麼。</td></tr>
-</tbody></table></div><h3>記錄至少兩次測試與修改</h3><div class="table-wrap" tabindex="0" role="region" aria-label="發現的問題、我們如何要求 AI 修改？、修改後如何複測？"><table class=""><thead><tr><th scope="col">發現的問題</th><th scope="col">我們如何要求 AI 修改？</th><th scope="col">修改後如何複測？</th></tr></thead><tbody>
+</tbody></table></div><h3>記錄至少兩次測試與修改</h3><div class="table-wrap" tabindex="0" role="region" aria-label="發現的問題、我如何要求 AI 修改？、修改後如何複測？"><table class=""><thead><tr><th scope="col">發現的問題</th><th scope="col">我如何要求 AI 修改？</th><th scope="col">修改後如何複測？</th></tr></thead><tbody>
 <tr><th scope="row">遊戲結束後仍能操作</th><td>結束時停止接受遊戲操作</td><td>結束後連按操作鍵，確認狀態無變化。</td></tr>
 <tr><th scope="row">玩家讀不懂交通容量的回饋</th><td>補上乘載人數和容量是怎麼算的</td><td>讓同學再玩一次，請她用自己的話解釋結果。</td></tr>
 </tbody></table></div><div class="card"><label for="test-log">開發紀錄範本</label>
 <textarea id="test-log" class="text-template" readonly>修改 1
 發現的問題：
-我們給 AI 的修改指令：
+我給 AI 的修改指令：
 修改後的複測步驟與結果：
 
 修改 2
 發現的問題：
-我們給 AI 的修改指令：
+我給 AI 的修改指令：
 修改後的複測步驟與結果：</textarea>
 <div class="actions"><button type="button" data-copy="test-log">複製開發紀錄</button><span class="copy-status" role="status"></span></div></div>
 </section>
@@ -310,7 +310,7 @@ document.getElementById('prompt-fields').addEventListener('input', () => {
         return label + '：' + value;
     });
     promptOutput.value = [
-        "你是一位網頁遊戲開發工程師。請協助我們製作一款具有教育或社會意義的原創網頁遊戲。",
+        "你是一位網頁遊戲開發工程師。請協助我製作一款具有教育或社會意義的原創網頁遊戲。",
         entries.join('\n'),
         "開發要求\n1. 使用原生 HTML、CSS 和 JavaScript，整合在單一 HTML 檔案。遊戲本身可用瀏覽器直接開啟，無須登入、資料庫、API 金鑰或外部套件。\n2. 提供操作說明、開始遊戲、互動、結果回饋與重新開始功能。\n3. 讓玩家從規則與回饋理解議題，並在結果畫面加入一個反思問題及議題說明頁的入口。\n4. 保留已查證的來源，缺少資料時標示待查證。遊戲設計的事件、機率與數據請標示為虛構或模擬。\n5. 先完成一個簡單而可操作的版本，再調整其他功能。\n6. 完成後解釋核心變數、條件判斷和遊戲邏輯，並提供測試建議。"
     ].join('\n\n');
