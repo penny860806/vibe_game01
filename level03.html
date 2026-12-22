@@ -191,7 +191,7 @@
 <div class="eyebrow">LEVEL 03 / MAKE IT PLAYABLE</div>
 <h1>讓想法成為<br><span style="color:var(--lime)">可以被體驗的遊戲</span></h1>
 <p>帶著第二節的企劃進入製作。你決定要傳達什麼、玩家如何操作，再請 AI 協助把規則做成網頁。今天先跑通一輪，接著測試規則和玩家實際理解到的議題。</p>
-<p class="actions"><a class="btn" href="#builder">填寫 Prompt</a><a class="btn outline" href="#testing">看測試表</a></p>
+<p class="actions"><a class="btn" href="#builder">填寫 Prompt</a><a class="btn outline" href="#testing">看測試表</a><a class="btn outline" href="#issue-page">說明頁 Prompt</a></p>
 </section><section id="prompt">
 <h2>3-1｜如何告訴 AI 我想做什麼？</h2>
 <div class="table-wrap" tabindex="0" role="region" aria-label="欄位、要說清楚的事"><table class=""><thead><tr><th scope="col">欄位</th><th scope="col">要說清楚的事</th></tr></thead><tbody>
@@ -266,6 +266,36 @@
 <tr><th scope="row">陣列</th><td>儲存關卡、角色、事件或道具</td></tr>
 </tbody></table></div>
 </section>
+<section id="issue-page">
+<h2>3-6｜議題說明頁 Prompt 產生器</h2>
+<p>遊戲做好後，再做一頁議題說明頁。玩家玩完遊戲，可以從說明頁看到議題背景、你的選題原因和查證過的資料，再決定要不要多了解一點。</p>
+<p>請在 AI 工具<strong>開一個新的對話</strong>再貼上 Prompt，說明頁才會是另一個獨立的 HTML 檔案。資料請用你在企劃書 Q3 查證過的內容。</p><div class="card"><div id="page-fields" class="form-grid"><div><label for="page-name">遊戲名稱</label><input id="page-name" type="text" placeholder="我只想準時到內湖上班！"></div><div><label for="page-topic">關注議題</label><input id="page-topic" type="text" placeholder="都市交通壅塞"></div><div><label for="page-background">議題背景</label><textarea id="page-background" placeholder="這個議題發生在哪裡、和誰有關、現在的情況……"></textarea></div><div><label for="page-why">我為什麼選這個議題</label><textarea id="page-why" placeholder="我在通勤時發現……"></textarea></div><div><label for="page-facts">可查證的資料與來源（至少兩筆）</label><textarea id="page-facts" placeholder="每筆寫下資料內容、來源網址，以及它支持什麼"></textarea></div><div><label for="page-rules">遊戲怎麼把議題放進規則</label><textarea id="page-rules" placeholder="玩家選擇出發時間和交通工具，結果會顯示……"></textarea></div><div><label for="page-action">玩家還可以做什麼、去哪裡查更多</label><textarea id="page-action" placeholder="可以查詢……、嘗試……"></textarea></div><div><label for="page-style">視覺風格</label><input id="page-style" type="text" placeholder="和遊戲相同的配色、繁體中文"></div></div><label for="generated-page">產生的 Prompt</label>
+<textarea id="generated-page" class="text-template" readonly>你是一位網頁設計師。請協助我製作一頁議題說明網頁，搭配我做的網頁遊戲，讓玩家玩完後能繼續理解這個議題。
+
+遊戲名稱：（待填寫）
+關注議題：（待填寫）
+議題背景：（待填寫）
+我為什麼選這個議題：（待填寫）
+可查證的資料與來源（至少兩筆）：（待填寫）
+遊戲怎麼把議題放進規則：（待填寫）
+玩家還可以做什麼、去哪裡查更多：（待填寫）
+視覺風格：（待填寫）
+
+開發要求
+1. 使用原生 HTML 和 CSS，整合在單一 HTML 檔案。可用瀏覽器直接開啟，無須登入、資料庫、API 金鑰或外部套件。
+2. 依序呈現：議題背景、我為什麼選這個議題、可查證的資料、遊戲怎麼把議題放進規則、玩家還可以做什麼。
+3. 每筆資料都附上來源連結。不要自行補充我沒有提供的數據或來源，缺少資料時標示待查證。遊戲裡虛構或模擬的數值請標示清楚。
+4. 頁面最後放一個「回到遊戲」的按鈕。
+5. 版面清楚，文字段落簡短，手機也好讀。</textarea>
+<div class="actions"><button type="button" data-copy="generated-page">複製說明頁 Prompt</button><span class="copy-status" role="status"></span></div></div>
+<h3>完成後檢查</h3><div class="table-wrap" tabindex="0" role="region" aria-label="檢查項目、確認內容"><table class=""><thead><tr><th scope="col">檢查項目</th><th scope="col">確認內容</th></tr></thead><tbody>
+<tr><th scope="row">資料來源</th><td>每筆資料都有來源連結，點得開，內容和你查到的一致？</td></tr>
+<tr><th scope="row">AI 補充的內容</th><td>有沒有出現你沒提供的數據、引言或來源？有的話請查證或刪掉。</td></tr>
+<tr><th scope="row">模擬標示</th><td>遊戲裡虛構或模擬的數值，說明頁有沒有標清楚？</td></tr>
+<tr><th scope="row">和遊戲的連結</th><td>說明頁講的規則，和遊戲實際的玩法一致嗎？</td></tr>
+<tr><th scope="row">閱讀</th><td>請同學讀一遍，問她看完記得哪一件事。</td></tr>
+</tbody></table></div>
+</section>
 <section id="ethics">
 <h2>AI 創作守則</h2>
 <ol class="compact">
@@ -280,12 +310,13 @@
 <tr><th scope="row">1</th><td>確認企劃和這節的開發目標</td></tr>
 <tr><th scope="row">2</th><td>填寫 Prompt，生成第一版遊戲</td></tr>
 <tr><th scope="row">3</th><td>實際試玩、查證、修改並複測</td></tr>
-<tr><th scope="row">4</th><td>整理修改紀錄和程式概念(學習歷程檔案)，保存 HTML</td></tr>
+<tr><th scope="row">4</th><td>填寫說明頁 Prompt，製作議題說明頁並檢查</td></tr>
+<tr><th scope="row">5</th><td>整理修改紀錄和程式概念(學習歷程檔案)，保存遊戲和說明頁兩個 HTML</td></tr>
 </tbody></table></div></details><p><a class="btn" href="./level04.html">前往Level 04｜展覽與發表</a></p>
 </section>
 
 </main>
-<footer>TFG · 資訊科技專題 · LEVEL 03　<a href="#builder">Prompt 產生器</a> <a href="#testing">測試與修改</a></footer>
+<footer>TFG · 資訊科技專題 · LEVEL 03　<a href="#builder">Prompt 產生器</a> <a href="#testing">測試與修改</a> <a href="#issue-page">說明頁 Prompt</a></footer>
 <script>
 document.querySelectorAll('[data-copy]').forEach(button => {
     button.addEventListener('click', async () => {
@@ -313,6 +344,19 @@ document.getElementById('prompt-fields').addEventListener('input', () => {
         "你是一位網頁遊戲開發工程師。請協助我製作一款具有教育或社會意義的原創網頁遊戲。",
         entries.join('\n'),
         "開發要求\n1. 使用原生 HTML、CSS 和 JavaScript，整合在單一 HTML 檔案。遊戲本身可用瀏覽器直接開啟，無須登入、資料庫、API 金鑰或外部套件。\n2. 提供操作說明、開始遊戲、互動、結果回饋與重新開始功能。\n3. 讓玩家從規則與回饋理解議題，並在結果畫面加入一個反思問題及議題說明頁的入口。\n4. 保留已查證的來源，缺少資料時標示待查證。遊戲設計的事件、機率與數據請標示為虛構或模擬。\n5. 先完成一個簡單而可操作的版本，再調整其他功能。\n6. 完成後解釋核心變數、條件判斷和遊戲邏輯，並提供測試建議。"
+    ].join('\n\n');
+});
+const pageFields = [["page-name", "遊戲名稱"], ["page-topic", "關注議題"], ["page-background", "議題背景"], ["page-why", "我為什麼選這個議題"], ["page-facts", "可查證的資料與來源（至少兩筆）"], ["page-rules", "遊戲怎麼把議題放進規則"], ["page-action", "玩家還可以做什麼、去哪裡查更多"], ["page-style", "視覺風格"]];
+const pageOutput = document.getElementById('generated-page');
+document.getElementById('page-fields').addEventListener('input', () => {
+    const entries = pageFields.map(([id, label]) => {
+        const value = document.getElementById(id).value.trim() || '（待填寫）';
+        return label + '：' + value;
+    });
+    pageOutput.value = [
+        "你是一位網頁設計師。請協助我製作一頁議題說明網頁，搭配我做的網頁遊戲，讓玩家玩完後能繼續理解這個議題。",
+        entries.join('\n'),
+        "開發要求\n1. 使用原生 HTML 和 CSS，整合在單一 HTML 檔案。可用瀏覽器直接開啟，無須登入、資料庫、API 金鑰或外部套件。\n2. 依序呈現：議題背景、我為什麼選這個議題、可查證的資料、遊戲怎麼把議題放進規則、玩家還可以做什麼。\n3. 每筆資料都附上來源連結。不要自行補充我沒有提供的數據或來源，缺少資料時標示待查證。遊戲裡虛構或模擬的數值請標示清楚。\n4. 頁面最後放一個「回到遊戲」的按鈕。\n5. 版面清楚，文字段落簡短，手機也好讀。"
     ].join('\n\n');
 });
 </script>
